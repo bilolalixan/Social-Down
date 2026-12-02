@@ -45,7 +45,7 @@ PK = [
     ('THE TRIO', 'All inclusive · для троих', ['Акватермальная зона', 'Пилинг на выбор', 'Массаж на выбор', 'Новогодний подарок'],
      '3 гостя / 180 минут · VIP-зона', '5 700 000 uzs', '3 подарка, каждому гостю'),
 ]
-tops = [240, 500, 790]
+tops = [250, 520, 815]
 body = (f'<div class="logo">{drop(78)}<div style="margin-top:9px">{word(76)}</div></div>'
         '<div class="title">Новогодние<br>пакеты</div>')
 for (name, sub, items, cap, price, gift), top in zip(PK, tops):
@@ -55,5 +55,5 @@ for (name, sub, items, cap, price, gift), top in zip(PK, tops):
              f'<div class="cell"><div class="cap">{cap}</div><div class="pr">{price}</div></div>'
              f'<div class="cell"><div class="cap">Новогодний подарок от Silver Rain</div><div class="gift">{gift}</div></div>'
              '</div></div></div>')
-body += '<div class="foot"><div>Бронирование: +998 55 518 00 77</div><div>Silver Rain · Est. 2011</div></div>'
+
 open('menu.html', 'w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="pg">{body}</div></body></html>')
