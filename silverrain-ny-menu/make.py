@@ -29,7 +29,7 @@ ul{{list-style:none;padding-left:8px}}
 li{{font-size:11.5px;font-weight:300;line-height:1;padding:7px 0 7px 14px;position:relative;color:rgba(255,255,255,.92)}}
 li::before{{content:"";position:absolute;left:0;top:11px;width:3px;height:3px;border-radius:50%;background:#fff}}
 .tbl{{width:322px}}
-.cell{{border-bottom:.75px solid rgba(255,255,255,.55);text-align:center;padding:2px 0 14px}}
+.cell{{border-bottom:.75px solid rgba(255,255,255,.55);text-align:left;padding:2px 0 14px}}
 .cell+.cell{{margin-top:10px}}
 .cap{{font-size:9.5px;font-weight:300;color:rgba(255,255,255,.75);padding-bottom:6px;border-bottom:.75px solid rgba(255,255,255,.3);margin-bottom:12px}}
 .pr{{font-size:19px;font-weight:500;letter-spacing:-.02em}}
