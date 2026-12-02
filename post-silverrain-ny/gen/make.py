@@ -1,0 +1,81 @@
+import json
+P = json.load(open('/tmp/claude-0/-home-user-Social-Down/43c41a0e-1397-56a9-ae81-7fcc7bd40cc6/scratchpad/lock/paths.json'))
+sd, sw, sh = P['sym']
+wd, ww, wh = P['wm']
+
+
+def drop(h):
+    return f'<svg width="{sw*h/sh:.1f}" height="{h}" viewBox="0 0 {sw} {sh}" fill="#fff" style="display:block"><path fill-rule="evenodd" d="{sd}"/></svg>'
+
+
+def word(w):
+    return f'<svg width="{w}" height="{wh*w/ww:.1f}" viewBox="0 0 {ww} {wh}" fill="#fff" style="display:block"><path fill-rule="evenodd" d="{wd}"/></svg>'
+
+
+CSS = '''*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+.s{position:relative;width:1080px;height:1440px;overflow:hidden;color:#fff;font-family:"SF Pro Display","Inter Display",sans-serif;-webkit-font-smoothing:antialiased;background-size:cover;background-position:center}
+.s::after{content:"";position:absolute;inset:0;background:var(--g)}
+.z{position:absolute;z-index:2}
+.sh{text-shadow:0 0 22px rgba(30,0,0,.45)}
+.h{left:96px;font-size:84px;font-weight:400;letter-spacing:-.055em;line-height:1.04}
+.t{right:96px;width:500px;font-size:35px;font-weight:400;letter-spacing:-.04em;line-height:1.22;color:rgba(255,255,255,.95)}
+.sw{left:96px;bottom:110px;display:flex;align-items:center;gap:22px;font-size:25px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.sw i{display:block;width:90px;height:1px;background:#fff;position:relative}
+.sw i::after{content:"";position:absolute;right:0;top:-6px;width:12px;height:12px;border-top:1px solid #fff;border-right:1px solid #fff;transform:rotate(45deg)}
+/* package slides */
+.top{top:90px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:300}
+.qtag{display:inline-block;font-size:24px;font-weight:400;letter-spacing:.04em;padding:9px 20px;border:1.5px solid rgba(255,255,255,.6);border-radius:100px;margin-bottom:28px}
+.qh{font-size:104px;font-weight:400;letter-spacing:-.045em;line-height:1}
+.sub{margin-top:18px;font-size:31px;font-weight:300;letter-spacing:-.01em;color:rgba(255,255,255,.88)}
+.rows{list-style:none;border-top:1px solid rgba(255,255,255,.3)}
+.rows li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:19px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:31px;font-weight:300;line-height:1.25}
+.rows li b{font-weight:400;white-space:nowrap}
+.price{font-size:88px;font-weight:400;letter-spacing:-.045em;line-height:1}
+.price small{font-size:34px;font-weight:300;letter-spacing:-.01em;margin-left:10px;color:rgba(255,255,255,.75)}
+.info{font-size:26px;font-weight:300;line-height:1.36;color:rgba(255,255,255,.88)}
+'''
+TOPDARK = '--g:linear-gradient(180deg,rgba(20,0,0,.55) 0%,rgba(20,0,0,.3) 35%,rgba(20,0,0,0) 60%,rgba(20,0,0,.35) 100%)'
+
+
+def side(bg, h1, t1, h2, t2):
+    return (f'<section class="s" style="background-image:url({bg}.png);{TOPDARK}">'
+            f'<div class="z h sh" style="top:130px">{h1}</div>'
+            f'<div class="z t sh" style="top:335px;right:150px">{t1}</div>'
+            f'<div class="z h sh" style="top:445px">{h2}</div>'
+            f'<div class="z t sh" style="top:650px;right:150px">{t2}</div>'
+            '<div class="z sw sh">Листайте<i></i></div></section>')
+
+
+covers = [
+    side('robe', 'Новогодний подарок<br>для близких', 'Тот, что запомнится<br>дольше любой вещи.',
+         'SPA-пакеты<br>Silver Rain', 'Один, вдвоём или втроём.<br>И подарок каждому гостю.'),
+    (f'<section class="s" style="background-image:url(gift.png);--g:linear-gradient(180deg,rgba(20,0,0,.25),rgba(20,0,0,0) 40%)">'
+     f'<div class="z" style="left:0;right:0;top:230px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 16px rgba(30,0,0,.4))">'
+     f'{drop(300)}<div style="margin-top:40px">{word(300)}</div>'
+     '<div style="margin-top:70px;width:100px;height:1px;background:rgba(255,255,255,.55)"></div>'
+     '<div class="sh" style="margin-top:40px;font-size:76px;font-weight:400;letter-spacing:-.055em;line-height:1.04;text-align:center">Новогодние<br>подарки</div></div></section>'),
+    side('towels', 'Не дарите вещи.<br>Дарите отдых.', 'Тепло, забота и время,<br>посвящённое себе.',
+         'Кому<br>подарить?', 'Маме, сестре, подруге<br>или любимому человеку.'),
+]
+
+PK = [
+    ('THE TRIO', 'Для троих', 'All inclusive · 180 минут · 3 гостя · VIP-зона',
+     ['Акватермальная зона', 'Пилинг на выбор', 'Массаж на выбор'], '3 новогодних подарка, каждому', '5 700 000', 'Для трёх подруг, сестёр или мамы с дочками.'),
+    ('THE DUO', 'Для двоих', '150 минут · 2 гостя · VIP-зона',
+     ['Акватермальная зона', 'Кофейный пилинг', 'Балийский массаж на креме', 'Маска для лица', 'Лаундж с чайным сетом'],
+     '2 новогодних подарка, каждому', '4 200 000', 'Для пары, мамы с дочкой или двух подруг.'),
+    ('THE ONE', 'Для одного', '90 минут · 1 гость · общая зона',
+     ['Акватермальная зона', 'Ароматерапия', 'Лаундж с чайным сетом'], 'Новогодний подарок', '1 200 000', 'Для тех, кто хочет побыть наедине с собой.'),
+]
+SG = '--g:linear-gradient(180deg,rgba(10,0,0,.7) 0%,rgba(10,0,0,.45) 25%,rgba(10,0,0,.3) 36%,rgba(10,0,0,.78) 52%,rgba(10,0,0,.88) 100%)'
+slides = []
+for name, tag, sub, items, gift, price, who in PK:
+    rows = ''.join(f'<li><span>{i}</span></li>' for i in items) + f'<li><span>Подарок от Silver Rain</span><b>{gift}</b></li>'
+    slides.append(f'<section class="s" style="background-image:url(bed.png);{SG}">'
+                  f'<div class="z top"><div style="display:flex;align-items:center;gap:18px">{drop(58)}{word(190)}</div><div style="opacity:.75">Est. 2011</div></div>'
+                  f'<div class="z" style="left:80px;right:80px;top:230px"><div class="qtag">{tag}</div><div class="qh">{name}</div><div class="sub">{sub}</div></div>'
+                  f'<div class="z" style="left:80px;right:80px;bottom:110px"><ul class="rows">{rows}</ul>'
+                  f'<div style="margin-top:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px">'
+                  f'<div class="price">{price}<small>сум</small></div><div class="info" style="text-align:right;max-width:330px">{who}</div></div></div></section>')
+open('gen.html', 'w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(covers)}{"".join(slides)}</body></html>')
