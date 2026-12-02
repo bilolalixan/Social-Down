@@ -37,21 +37,27 @@ def deco(R=66, lines=13):
 
 # 2) Tartan frame around the page (like the first reference)
 def tartan(frame=26):
-    sett = [  # (width, colour, opacity) across one 120px repeat
-        (30, '#1d2f2a', 1), (4, '#0b0b0b', .8), (18, '#7c0d10', .95), (2, '#d8c690', .9), (18, '#7c0d10', .95),
-        (4, '#0b0b0b', .8), (30, '#1d2f2a', 1), (6, '#0b0b0b', .6), (2, '#b3121a', .9), (6, '#0b0b0b', .6)]
-    tile = sum(s[0] for s in sett)
-    v, h, x = [], [], 0
-    for w, col, op in sett:
-        v.append(f'<rect x="{x}" y="0" width="{w}" height="{tile}" fill="{col}" opacity="{op}"/>')
-        h.append(f'<rect x="0" y="{x}" width="{tile}" height="{w}" fill="{col}" opacity="{op*.55}"/>')
-        x += w
-    pat = (f'<pattern id="tt" width="{tile}" height="{tile}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-           + ''.join(v) + ''.join(h) + '</pattern>')
-    return (f'<svg class="layer" width="{W}" height="{H}"><defs>{pat}<mask id="fm"><rect width="{W}" height="{H}" fill="#fff"/>'
-            f'<rect x="{frame}" y="{frame}" width="{W-2*frame}" height="{H-2*frame}" fill="#000"/></mask></defs>'
-            f'<rect width="{W}" height="{H}" fill="url(#tt)" mask="url(#fm)"/>'
-            f'<rect x="{frame+.5}" y="{frame+.5}" width="{W-2*frame-1}" height="{H-2*frame-1}" fill="none" stroke="#d8c690" stroke-opacity=".55" stroke-width=".8"/></svg>')
+    """Hand-built tartan: plain vector stripes, rotated 45 degrees and clipped to the border."""
+    sett = [  # (width, colour, opacity) across one repeat
+        (26, '#1b2d28', 1), (3, '#0a0a0a', .9), (14, '#7a0c10', 1), (1.6, '#dccb93', 1), (14, '#7a0c10', 1),
+        (3, '#0a0a0a', .9), (26, '#1b2d28', 1), (5, '#0a0a0a', .75), (1.6, '#b5141c', 1), (5, '#0a0a0a', .75)]
+    tile = sum(t[0] for t in sett)
+    span = 1500  # big enough to cover the page after rotation
+    v, h = [], []
+    start = -span
+    while start < span:
+        x = start
+        for w, col, op in sett:
+            v.append(f'<rect x="{x:.2f}" y="{-span}" width="{w}" height="{2*span}" fill="{col}" fill-opacity="{op}"/>')
+            h.append(f'<rect x="{-span}" y="{x:.2f}" width="{2*span}" height="{w}" fill="{col}" fill-opacity="{op*.5:.2f}"/>')
+            x += w
+        start += tile
+    f = frame
+    clip = (f'M0,0 H{W} V{H} H0 Z M{f},{f} V{H-f} H{W-f} V{f} Z')
+    return (f'<svg class="layer" width="{W}" height="{H}"><defs><clipPath id="fc"><path d="{clip}" clip-rule="evenodd"/></clipPath></defs>'
+            f'<g clip-path="url(#fc)"><rect width="{W}" height="{H}" fill="#1b2d28"/>'
+            f'<g transform="translate({W/2},{H/2}) rotate(45)">' + ''.join(v) + ''.join(h) + '</g></g>'
+            f'<rect x="{f+.5}" y="{f+.5}" width="{W-2*f-1}" height="{H-2*f-1}" fill="none" stroke="#dccb93" stroke-opacity=".6" stroke-width=".8"/></svg>')
 
 
 # 3) Soft blurred Christmas tree glowing behind the page (like the second reference)
@@ -73,5 +79,5 @@ def tree():
 
 for name, layer in (('deco', deco()), ('tartan', tartan()), ('tree', tree())):
     html = (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{EXTRA_CSS}</style></head><body>'
-            f'<div class="pg">{layer}{GRAIN}{BODY}</div></body></html>')
+            f'<div class="pg">{layer}{"" if name == "tartan" else GRAIN}{BODY}</div></body></html>')
     open(f'menu-{name}.html', 'w').write(html)
