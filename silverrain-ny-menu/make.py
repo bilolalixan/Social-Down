@@ -19,7 +19,7 @@ CSS = f'''@page{{size:210mm 297mm;margin:0}}
 html,body{{background:{BG}}}
 .pg{{position:relative;width:794px;height:1123px;overflow:hidden;background:{BG};color:#fff;font-family:"SF Pro Display","Inter Display",sans-serif;-webkit-font-smoothing:antialiased}}
 .logo{{position:absolute;left:72px;top:58px;display:flex;flex-direction:column;align-items:center}}
-.title{{position:absolute;left:378px;top:104px;font-size:46px;font-weight:400;letter-spacing:-.035em;line-height:1}}
+.title{{position:absolute;left:507px;top:71px;font-size:36.5px;font-weight:400;letter-spacing:-.035em;line-height:1}}
 .pk{{position:absolute;left:72px;right:72px}}
 .pk h2{{font-size:23px;font-weight:500;letter-spacing:-.02em;line-height:1}}
 .pk .sub{{margin-top:6px;font-size:12.5px;font-weight:300;color:rgba(255,255,255,.65)}}
