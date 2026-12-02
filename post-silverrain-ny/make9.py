@@ -38,7 +38,7 @@ left = ('<section class="s" style="background-image:url(hq1.png)">'
         '<div class="z t" style="top:1120px">Один, вдвоём или втроём.<br>И подарок каждому гостю.</div>'
         '<div class="z sw">Листайте<i></i></div></section>')
 mid = ('<section class="s" style="background-image:url(hq2.png)">'
-       + circ([(540, 600, 640)]) +
+       +
        '<div class="z" style="left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center">'
        f'{drop(330)}<div style="margin-top:46px">{word(330)}</div>'
        '<div style="margin-top:140px;width:100px;height:1px;background:rgba(255,255,255,.5)"></div>'
