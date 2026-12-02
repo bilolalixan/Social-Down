@@ -25,7 +25,7 @@ body{background:#000}
 .top{top:110px;left:90px;right:90px;display:flex;justify-content:space-between;font-size:27px;font-weight:300;opacity:.75}
 '''
 left = ('<section class="s" style="background-image:url(hq1.png)">'
-        '<div class="z top"><div>Для троих</div></div>'
+        
         '<div class="z" style="left:90px;right:90px;bottom:150px">'
         '<div class="h">Подарок<br>для близких</div>'
         '<div class="t">Маме, сестре и подруге:<br>время, посвящённое себе.</div>'
@@ -36,7 +36,7 @@ mid = ('<section class="s" style="background-image:url(hq2.png)">'
        '<div style="margin-top:150px;width:100px;height:1px;background:rgba(255,255,255,.5)"></div>'
        '<div class="h" style="margin-top:44px;font-size:80px;text-align:center">Новогодние<br>подарки</div></div></section>')
 right = ('<section class="s" style="background-image:url(hq3.png)">'
-         '<div class="z top"><div>Для одного</div></div>'
+         
          '<div class="z" style="left:90px;right:90px;bottom:150px;text-align:right">'
          '<div class="h">Кому<br>подарить?</div>'
          '<div class="t">Один, вдвоём или втроём.<br>Отдых, который запомнится.</div>'
