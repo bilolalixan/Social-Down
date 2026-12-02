@@ -18,16 +18,18 @@ body{background:#000}
 .s::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 35%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.7) 100%)}
 .z{position:absolute;z-index:2}
 .h{font-size:92px;font-weight:300;letter-spacing:-.045em;line-height:1.02}
-.t{margin-top:30px;font-size:31px;font-weight:300;line-height:1.38;letter-spacing:-.01em;color:rgba(255,255,255,.88)}
-.sw{margin-top:44px;display:inline-flex;align-items:center;gap:16px;padding:16px 30px;border:1.5px solid rgba(255,255,255,.7);border-radius:100px;font-size:28px;font-weight:400;letter-spacing:-.01em;background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.t{margin-top:34px;font-size:34px;font-weight:300;line-height:1.38;letter-spacing:-.01em;color:rgba(255,255,255,.88)}
+.sw{margin-top:56px;display:inline-flex;align-items:center;gap:22px;font-size:26px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.sw i{display:block;width:90px;height:1px;background:#fff;position:relative}
+.sw i::after{content:"";position:absolute;right:0;top:-6px;width:12px;height:12px;border-top:1px solid #fff;border-right:1px solid #fff;transform:rotate(45deg)}
 .top{top:110px;left:90px;right:90px;display:flex;justify-content:space-between;font-size:27px;font-weight:300;opacity:.75}
 '''
 left = ('<section class="s" style="background-image:url(hq1.png)">'
         '<div class="z top"><div>Для троих</div></div>'
         '<div class="z" style="left:90px;right:90px;bottom:150px">'
         '<div class="h">Подарок<br>для близких</div>'
-        '<div class="t">Маме, сестре, подруге или любимому человеку. Форматы и цены внутри.</div>'
-        '<div class="sw">Листайте <span>→</span></div></div></section>')
+        '<div class="t">Маме, сестре и подруге:<br>время, посвящённое себе.</div>'
+        '<div class="sw">Листайте<i></i></div></div></section>')
 mid = ('<section class="s" style="background-image:url(hq2.png)">'
        '<div class="z" style="left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center">'
        f'{drop(330)}<div style="margin-top:46px">{word(330)}</div>'
@@ -37,6 +39,6 @@ right = ('<section class="s" style="background-image:url(hq3.png)">'
          '<div class="z top"><div>Для одного</div></div>'
          '<div class="z" style="left:90px;right:90px;bottom:150px;text-align:right">'
          '<div class="h">Кому<br>подарить?</div>'
-         '<div class="t" style="margin-left:auto;max-width:760px">Один, вдвоём или втроём: подберите формат отдыха и узнайте цены.</div>'
-         '<div class="sw">Листайте <span>→</span></div></div></section>')
+         '<div class="t">Один, вдвоём или втроём.<br>Отдых, который запомнится.</div>'
+         '<div class="sw">Листайте<i></i></div></div></section>')
 open('covers2.html', 'w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{left}{mid}{right}</body></html>')
