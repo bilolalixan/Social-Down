@@ -72,7 +72,7 @@ SG = '--g:linear-gradient(180deg,rgba(10,0,0,.7) 0%,rgba(10,0,0,.45) 25%,rgba(10
 slides = []
 for name, tag, sub, items, gift, price, who in PK:
     rows = ''.join(f'<li><span>{i}</span></li>' for i in items) + f'<li><span>Подарок от Silver Rain</span><b>{gift}</b></li>'
-    slides.append(f'<section class="s" style="background-image:url(bed.png);{SG}">'
+    slides.append(f'<section class="s" style="background-image:url({ {'THE TRIO':'trio','THE DUO':'duo'}.get(name,'bed') }.png);{SG}">'
                   f'<div class="z top"><div style="display:flex;align-items:center;gap:18px">{drop(58)}{word(190)}</div><div style="opacity:.75">Est. 2011</div></div>'
                   f'<div class="z" style="left:80px;right:80px;top:230px"><div class="qtag">{tag}</div><div class="qh">{name}</div><div class="sub">{sub}</div></div>'
                   f'<div class="z" style="left:80px;right:80px;bottom:110px"><ul class="rows">{rows}</ul>'
