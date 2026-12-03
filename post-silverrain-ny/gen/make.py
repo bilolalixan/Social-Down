@@ -33,6 +33,9 @@ body{background:#000}
 .rows li b{font-weight:400;white-space:nowrap}
 .price{font-size:88px;font-weight:400;letter-spacing:-.045em;line-height:1}
 .price small{font-size:34px;font-weight:300;letter-spacing:-.01em;margin-left:10px;color:rgba(255,255,255,.75)}
+.gift{display:inline-flex;align-items:center;gap:22px;padding:20px 34px 20px 26px;margin-bottom:34px;border:1.5px solid rgba(241,215,156,.75);border-radius:100px;background:rgba(241,215,156,.1)}
+.g1{font-size:38px;font-weight:400;letter-spacing:-.03em;line-height:1.05;color:#f8e6bd}
+.g2{margin-top:4px;font-size:24px;font-weight:300;color:rgba(255,255,255,.75)}
 .info{font-size:26px;font-weight:300;line-height:1.36;color:rgba(255,255,255,.88)}
 '''
 TOPDARK = '--g:linear-gradient(180deg,rgba(20,0,0,.55) 0%,rgba(20,0,0,.3) 35%,rgba(20,0,0,0) 60%,rgba(20,0,0,.35) 100%)'
@@ -61,21 +64,26 @@ covers = [
 
 PK = [
     ('THE TRIO', 'Для троих', 'All inclusive · 180 минут · 3 гостя · VIP-зона',
-     ['Акватермальная зона', 'Пилинг на выбор', 'Массаж на выбор'], '3 новогодних подарка, каждому', '5 700 000', 'Для трёх подруг, сестёр или мамы с дочками.'),
+     ['Акватермальная зона', 'Пилинг на выбор', 'Массаж на выбор'], '3 новогодних подарка|каждому гостю', '5 700 000', 'Для трёх подруг, сестёр или мамы с дочками.'),
     ('THE DUO', 'Для двоих', '150 минут · 2 гостя · VIP-зона',
      ['Акватермальная зона', 'Кофейный пилинг', 'Балийский массаж на креме', 'Маска для лица', 'Лаундж с чайным сетом'],
-     '2 новогодних подарка, каждому', '4 200 000', 'Для пары, мамы с дочкой или двух подруг.'),
+     '2 новогодних подарка|каждому гостю', '4 200 000', 'Для пары, мамы с дочкой или двух подруг.'),
     ('THE ONE', 'Для одного', '90 минут · 1 гость · общая зона',
-     ['Акватермальная зона', 'Ароматерапия', 'Лаундж с чайным сетом'], 'Новогодний подарок', '1 200 000', 'Для тех, кто хочет побыть наедине с собой.'),
+     ['Акватермальная зона', 'Ароматерапия', 'Лаундж с чайным сетом'], 'Новогодний подарок|от Silver Rain', '1 200 000', 'Для тех, кто хочет побыть наедине с собой.'),
 ]
 SG = '--g:linear-gradient(180deg,rgba(10,0,0,.7) 0%,rgba(10,0,0,.45) 25%,rgba(10,0,0,.3) 36%,rgba(10,0,0,.78) 52%,rgba(10,0,0,.88) 100%)'
 slides = []
 for name, tag, sub, items, gift, price, who in PK:
-    rows = ''.join(f'<li><span>{i}</span></li>' for i in items) + f'<li><span>Подарок от Silver Rain</span><b>{gift}</b></li>'
+    rows = ''.join(f'<li><span>{i}</span></li>' for i in items)
+    g1, g2 = gift.split('|')
+    badge = (f'<div class="gift"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#f1d79c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">'
+             '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M12 8v13"/>'
+             '<path d="M12 8C10.5 4.5 7 4 6.5 6S9 8 12 8Z"/><path d="M12 8c1.5-3.5 5-4 5.5-2S15 8 12 8Z"/></svg>'
+             f'<div><div class="g1">{g1}</div><div class="g2">{g2}</div></div></div>')
     slides.append(f'<section class="s" style="background-image:url({ {'THE TRIO':'trio','THE DUO':'duo'}.get(name,'bed') }.png);{SG}">'
                   f'<div class="z top"><div style="display:flex;align-items:center;gap:18px">{drop(58)}{word(190)}</div><div style="opacity:.75">Est. 2011</div></div>'
                   f'<div class="z" style="left:80px;right:80px;top:230px"><div class="qtag">{tag}</div><div class="qh">{name}</div><div class="sub">{sub}</div></div>'
-                  f'<div class="z" style="left:80px;right:80px;bottom:110px"><ul class="rows">{rows}</ul>'
+                  f'<div class="z" style="left:80px;right:80px;bottom:110px">{badge}<ul class="rows">{rows}</ul>'
                   f'<div style="margin-top:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px">'
                   f'<div class="price">{price}<small>сум</small></div><div class="info" style="text-align:right;max-width:330px">{who}</div></div></div></section>')
 open('gen.html', 'w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(covers)}{"".join(slides)}</body></html>')
