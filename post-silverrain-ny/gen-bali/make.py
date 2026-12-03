@@ -62,8 +62,8 @@ covers = [
     side('robe', 'Новогодний подарок<br>для близких', 'Тот, что запомнится<br>дольше любой вещи.',
          'SPA-пакеты<br>Bali', 'Один, вдвоём или втроём.<br>И подарок каждому гостю.'),
     (f'<section class="s" style="background-image:url(gift.png);--g:linear-gradient(180deg,rgba(0,14,7,.25),rgba(0,14,7,0) 40%)">'
-     f'<div class="z" style="left:0;right:0;top:230px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 16px rgba(0,20,10,.4))">'
-     f'{bali(600)}'
+     f'<div class="z" style="left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 16px rgba(0,20,10,.4))">'
+     f'{bali(380)}'
      '<div style="margin-top:70px;width:100px;height:1px;background:rgba(255,255,255,.55)"></div>'
      '<div class="sh" style="margin-top:40px;font-size:76px;font-weight:400;letter-spacing:-.055em;line-height:1.04;text-align:center">Новогодние<br>подарки</div></div></section>'),
     side('towels', 'Не дарите вещи.<br>Дарите отдых.', 'Тепло, забота и время,<br>посвящённое себе.',
@@ -89,7 +89,7 @@ for name, tag, sub, items, gift, price, who in PK:
              '<path d="M12 8C10.5 4.5 7 4 6.5 6S9 8 12 8Z"/><path d="M12 8c1.5-3.5 5-4 5.5-2S15 8 12 8Z"/></svg>'
              f'<div><div class="g1">{g1}</div><div class="g2">{g2}</div></div></div>')
     slides.append(f'<section class="s" style="background-image:url({ {'THE TRIO':'trio','THE DUO':'duo'}.get(name,'bed') }.png);{SG}">'
-                  f'<div class="z top">{bali(210)}<div></div></div>'
+                  f'<div class="z top">{bali(160)}<div></div></div>'
                   f'<div class="z" style="left:80px;right:80px;top:230px"><div class="qtag">{tag}</div><div class="qh">{name}</div><div class="sub">{sub}</div></div>'
                   f'<div class="z" style="left:80px;right:80px;bottom:110px">{badge}<ul class="rows">{rows}</ul>'
                   f'<div style="margin-top:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px">'
