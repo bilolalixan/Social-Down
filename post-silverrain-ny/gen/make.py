@@ -64,12 +64,12 @@ covers = [
 
 PK = [
     ('THE TRIO', 'Для троих', 'All inclusive · 180 минут · 3 гостя · VIP-зона',
-     ['Акватермальная зона', 'Пилинг на выбор', 'Массаж на выбор'], '3 новогодних подарка|каждому гостю', '5 700 000', 'Для трёх подруг, сестёр или мамы с дочками.'),
+     ['Акватермальная зона', 'Пилинг на выбор', 'Массаж на выбор'], 'Каждому гостю — подарок от нас|Новогодний подарок от Silver Rain', '5 700 000', 'Для трёх подруг, сестёр или мамы с дочками.'),
     ('THE DUO', 'Для двоих', '150 минут · 2 гостя · VIP-зона',
-     ['Акватермальная зона', 'Кофейный пилинг', 'Балийский массаж на креме', 'Маска для лица', 'Лаундж с чайным сетом'],
-     '2 новогодних подарка|каждому гостю', '4 200 000', 'Для пары, мамы с дочкой или двух подруг.'),
+     ['Акватермальная зона', 'Кофейный пилинг', 'Балийский массаж на креме', 'Маска для лица', 'Лаундж-зона с чайным сетом'],
+     'Каждому гостю — подарок от нас|Новогодний подарок от Silver Rain', '4 200 000', 'Для пары, мамы с дочкой или двух подруг.'),
     ('THE ONE', 'Для одного', '90 минут · 1 гость · общая зона',
-     ['Акватермальная зона', 'Ароматерапия', 'Лаундж с чайным сетом'], 'Новогодний подарок|от Silver Rain', '1 200 000', 'Для тех, кто хочет побыть наедине с собой.'),
+     ['Акватермальная зона', 'Ароматерапия', 'Лаундж-зона с чайным сетом'], 'Каждому гостю — подарок от нас|Новогодний подарок от Silver Rain', '1 200 000', 'Для тех, кто хочет побыть наедине с собой.'),
 ]
 SG = '--g:linear-gradient(180deg,rgba(10,0,0,.7) 0%,rgba(10,0,0,.45) 25%,rgba(10,0,0,.3) 36%,rgba(10,0,0,.78) 52%,rgba(10,0,0,.88) 100%)'
 slides = []
@@ -85,5 +85,5 @@ for name, tag, sub, items, gift, price, who in PK:
                   f'<div class="z" style="left:80px;right:80px;top:230px"><div class="qtag">{tag}</div><div class="qh">{name}</div><div class="sub">{sub}</div></div>'
                   f'<div class="z" style="left:80px;right:80px;bottom:110px">{badge}<ul class="rows">{rows}</ul>'
                   f'<div style="margin-top:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px">'
-                  f'<div class="price">{price}<small>сум</small></div><div class="info" style="text-align:right;max-width:330px">{who}</div></div></div></section>')
+                  f'<div class="price">{price}<small>UZS</small></div><div class="info" style="text-align:right;max-width:330px">{who}</div></div></div></section>')
 open('gen.html', 'w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(covers)}{"".join(slides)}</body></html>')

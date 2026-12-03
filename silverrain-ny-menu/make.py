@@ -33,21 +33,21 @@ li::before{{content:"";position:absolute;left:0;top:11px;width:3px;height:3px;bo
 .cell+.cell{{margin-top:10px}}
 .cap{{font-size:9.5px;font-weight:300;color:rgba(255,255,255,.75);padding-bottom:6px;border-bottom:.75px solid rgba(255,255,255,.3);margin-bottom:12px}}
 .pr{{font-size:19px;font-weight:500;letter-spacing:-.02em}}
-.gift{{font-size:14px;font-weight:400;letter-spacing:-.01em}}
+.gift{{font-size:12.5px;white-space:nowrap;font-weight:400;letter-spacing:-.01em}}
 .foot{{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;font-size:11px;font-weight:300;color:rgba(255,255,255,.7)}}
 '''
 PK = [
-    ('THE ONE', 'Для одного', ['Акватермальная зона', 'Ароматерапия', 'Лаундж-зона с чайным сетом', 'Новогодний подарок'],
-     '1 гость / 90 минут · общая зона', '1 200 000 uzs', '1 подарок'),
+    ('THE ONE', 'Для одного', ['Акватермальная зона', 'Ароматерапия', 'Лаундж-зона с чайным сетом'],
+     '1 гость / 90 минут · общая зона', '1 200 000 UZS', 'Каждому гостю — подарок от нас'),
     ('THE DUO', 'Для двоих', ['Акватермальная зона', 'Кофейный пилинг', 'Балийский массаж на креме', 'Маска для лица',
-                              'Лаундж-зона с чайным сетом', 'Новогодний подарок'],
-     '2 гостя / 150 минут · VIP-зона', '4 200 000 uzs', '2 подарка, каждому гостю'),
-    ('THE TRIO', 'All inclusive · для троих', ['Акватермальная зона', 'Пилинг на выбор', 'Массаж на выбор', 'Новогодний подарок'],
-     '3 гостя / 180 минут · VIP-зона', '5 700 000 uzs', '3 подарка, каждому гостю'),
+                              'Лаундж-зона с чайным сетом'],
+     '2 гостя / 150 минут · VIP-зона', '4 200 000 UZS', 'Каждому гостю — подарок от нас'),
+    ('THE TRIO', 'Для троих · All inclusive', ['Акватермальная зона', 'Пилинг на выбор', 'Массаж на выбор'],
+     '3 гостя / 180 минут · VIP-зона', '5 700 000 UZS', 'Каждому гостю — подарок от нас'),
 ]
 tops = [250, 520, 815]
 body = (f'<div class="logo">{drop(78)}<div style="margin-top:9px">{word(76)}</div></div>'
-        '<div class="title">Новогодние<br>пакеты</div>')
+        '<div class="title">Новогодние<br>пакеты<div style="margin-top:12px;font-size:11px;font-weight:300;letter-spacing:0;line-height:1.35;color:rgba(255,255,255,.75)">Подарите себе и близким<br>праздник заботы</div></div>')
 for (name, sub, items, cap, price, gift), top in zip(PK, tops):
     lis = ''.join(f'<li>{i}</li>' for i in items)
     body += (f'<div class="pk" style="top:{top}px"><h2>{name}</h2><div class="sub">{sub}</div><div class="rule"></div>'

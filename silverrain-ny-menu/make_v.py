@@ -3,8 +3,8 @@ import math
 from make import CSS, body, BG
 
 W, H = 794, 1123
-TITLE_OLD = '<div class="title">Новогодние<br>пакеты</div>'
-TITLE_NEW = '<div class="title">Новогодние<br>пакеты <span style="opacity:.55">2027</span></div>'
+TITLE_OLD = '<div class="title">Новогодние<br>пакеты<div'
+TITLE_NEW = '<div class="title">Новогодние<br>пакеты <span style="opacity:.55">2027</span><div'
 BODY = body.replace(TITLE_OLD, TITLE_NEW)
 GRAIN = ('<svg class="layer" width="794" height="1123" style="mix-blend-mode:overlay;opacity:.35">'
          '<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>'
