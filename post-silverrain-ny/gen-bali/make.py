@@ -51,22 +51,22 @@ TOPDARK = '--g:linear-gradient(180deg,rgba(0,14,7,.55) 0%,rgba(0,14,7,.3) 35%,rg
 
 def side(bg, h1, t1, h2, t2):
     return (f'<section class="s" style="background-image:url({bg}.png);{TOPDARK}">'
-            f'<div class="z h sh" style="top:130px">{h1}</div>'
-            f'<div class="z t sh" style="top:335px;right:150px">{t1}</div>'
-            f'<div class="z h sh" style="top:445px">{h2}</div>'
-            f'<div class="z t sh" style="top:650px;right:150px">{t2}</div>'
+            f'<div class="z h sh" style="top:120px">{h1}</div>'
+            f'<div class="z t sh" style="top:385px;right:150px">{t1}</div>'
+            f'<div class="z h sh" style="top:581px">{h2}</div>'
+            f'<div class="z t sh" style="top:846px;right:150px">{t2}</div>'
             '<div class="z sw sh">Листайте<i></i></div></section>')
 
 
 covers = [
-    side('robe', 'Новогодний подарок<br>для близких', 'Тот, что запомнится<br>дольше любой вещи.',
+    side('robe_s', 'Новогодний подарок<br>для близких', 'Тот, что запомнится<br>дольше любой вещи.',
          'SPA-пакеты<br>Bali', 'Один, вдвоём или втроём.<br>И подарок каждому гостю.'),
     (f'<section class="s" style="background-image:url(gift.png);--g:linear-gradient(180deg,rgba(0,14,7,.25),rgba(0,14,7,0) 40%)">'
      f'<div class="z" style="left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 16px rgba(0,20,10,.4))">'
      f'{bali(380)}'
      '<div style="margin-top:70px;width:100px;height:1px;background:rgba(255,255,255,.55)"></div>'
      '<div class="sh" style="margin-top:40px;font-size:76px;font-weight:400;letter-spacing:-.055em;line-height:1.04;text-align:center">Новогодние<br>подарки</div></div></section>'),
-    side('towels', 'Не дарите вещи.<br>Дарите отдых.', 'Тепло, забота и время,<br>посвящённое себе.',
+    side('towels_s', 'Не дарите вещи.<br>Дарите отдых.', 'Тепло, забота и время,<br>посвящённое себе.',
          'Кому<br>подарить?', 'Маме, сестре, подруге<br>или любимому человеку.'),
 ]
 
