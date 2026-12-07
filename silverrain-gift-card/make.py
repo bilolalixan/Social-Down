@@ -3,8 +3,8 @@ import json
 P = json.load(open('/tmp/claude-0/-home-user-Social-Down/43c41a0e-1397-56a9-ae81-7fcc7bd40cc6/scratchpad/lock/paths.json'))
 sd, sw, sh = P['sym']
 wd, ww, wh = P['wm']
-RED = '#8c1c1c'
-PAPER = '#f1ebe1'
+RED = '#111111'
+PAPER = '#fbf8f1'
 
 
 def logo(drop_mm, word_mm):
