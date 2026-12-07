@@ -12,27 +12,21 @@ def logo(drop_mm, word_mm):
             f'<svg style="display:block;margin:2.2mm auto 0" width="{word_mm}mm" height="{wh*word_mm/ww:.2f}mm" viewBox="0 0 {ww} {wh}" fill="{RED}"><path fill-rule="evenodd" d="{wd}"/></svg>')
 
 
-UZ = ['Ushbu sovgʻa — kundalik tashvishlardan biroz uzoqlashib, dam olish va oʻzingizga vaqt ajratish uchun taklifdir.',
-      'Bali massaji sanʼati, ustalarimizning mehrli qoʻllari va betakror muhitimizdan bahramand boʻling.',
-      'Ushbu lahzalar sizga huzur, yengillik va yangi kuch bagʻishlasin.']
-RU = ['Этот подарок — приглашение остановиться, отдохнуть и посвятить время себе.',
-      'Погрузитесь в атмосферу гармонии, насладитесь искусством балийского массажа и заботой наших мастеров.',
-      'Пусть эти мгновения станут вашим временем наслаждения и восстановления.']
-
-
-def col(head, paras, sig):
-    ps = ''.join(f'<p>{x}</p>' for x in paras)
-    return f'<div class="col"><div class="hd">{head}</div>{ps}<div class="sig">{sig}</div></div>'
+UZ = ('Ushbu sovgʻa — kundalik tashvishlardan biroz uzoqlashib, dam olish va oʻzingizga vaqt ajratish uchun taklifdir. '
+      'Bali massaji sanʼati, ustalarimizning mehrli qoʻllari va betakror muhitimizdan bahramand boʻling. '
+      'Ushbu lahzalar sizga huzur va yengillik bagʻishlasin.')
+RU = ('Этот подарок — приглашение отдохнуть и посвятить время себе. '
+      'Погрузитесь в атмосферу гармонии, насладитесь искусством балийского массажа и заботой наших мастеров. '
+      'Пусть эти мгновения подарят вам спокойствие и лёгкость.')
 
 
 def card():
     return (f'<div class="card">'
             f'<div class="logo">{logo(11.5, 23)}</div>'
-            '<div class="cols">'
-            + col('Дорогой гость!', RU, 'С теплом и заботой, Silver Rain')
-            + '<div class="vr"></div>'
-            + col('Hurmatli mehmon!', UZ, 'Mehr va eʼtibor bilan, Silver Rain')
-            + '</div></div>')
+            f'<p>{UZ}</p>'
+            '<div class="orn"><i></i><b></b><i></i></div>'
+            f'<p>{RU}</p>'
+            '<div class="sig"><div class="s2"><i></i><span>С теплом и заботой, Silver Rain</span><i></i></div></div></div>')
 
 
 CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
@@ -40,14 +34,16 @@ CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 .card{{position:relative;width:150mm;height:100mm;background:{PAPER};color:{RED};font-family:PF,serif;font-style:italic;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;-webkit-font-smoothing:antialiased}}
-.card{{justify-content:flex-start;padding-top:9mm}}
-.logo{{margin-bottom:6.5mm}}
-.cols{{display:flex;width:128mm;height:56mm;text-align:left}}
-.col{{flex:1;display:flex;flex-direction:column}}
-.vr{{width:.2mm;background:{RED};opacity:.35;margin:0 7mm}}
-.hd{{font-size:11pt;margin-bottom:2.6mm}}
-p{{font-size:7.5pt;line-height:1.5;margin-bottom:1.6mm}}
-.sig{{margin-top:auto;font-size:8.2pt}}
+.logo{{margin-bottom:6mm}}
+.sig{{margin-top:6.5mm}}
+.s1{{font-size:8.6pt;line-height:1.2}}
+.s2{{display:flex;align-items:center;gap:3mm;margin-top:.8mm}}
+.s2 span{{font-size:9pt}}
+.s2 i{{display:block;width:12mm;height:.2mm;background:{RED};opacity:.55}}
+p{{font-size:7.9pt;line-height:1.55;letter-spacing:0;max-width:132mm;text-wrap:balance}}
+.orn{{display:flex;align-items:center;gap:2.2mm;margin:5.5mm 0}}
+.orn i{{display:block;width:14mm;height:.2mm;background:{RED};opacity:.55}}
+.orn b{{display:block;width:1.3mm;height:1.3mm;background:{RED};transform:rotate(45deg);opacity:.8}}
 '''
 BL = 3     # bleed, mm
 SL = 10    # slug for crop marks, mm
