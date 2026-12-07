@@ -12,11 +12,11 @@ def logo(drop_mm, word_mm):
             f'<svg style="display:block;margin:2.2mm auto 0" width="{word_mm}mm" height="{wh*word_mm/ww:.2f}mm" viewBox="0 0 {ww} {wh}" fill="{RED}"><path fill-rule="evenodd" d="{wd}"/></svg>')
 
 
-UZ = ('Ushbu sovgʻa — kundalik tashvishlardan biroz uzoqlashib,<br>dam olish va oʻzingizga vaqt ajratish uchun taklifdir.<br>'
-      'Bali massaji sanʼati, ustalarimizning mehrli qoʻllari<br>va betakror muhitimizdan bahramand boʻling.<br>'
+UZ = ('Ushbu sovgʻa — kundalik tashvishlardan biroz uzoqlashib, dam olish va oʻzingizga vaqt ajratish uchun taklifdir. '
+      'Bali massaji sanʼati, ustalarimizning mehrli qoʻllari va betakror muhitimizdan bahramand boʻling. '
       'Ushbu lahzalar sizga huzur va yengillik bagʻishlasin.')
-RU = ('Этот подарок — приглашение отдохнуть и посвятить время себе.<br>'
-      'Погрузитесь в атмосферу гармонии, насладитесь искусством<br>балийского массажа и заботой наших мастеров.<br>'
+RU = ('Этот подарок — приглашение отдохнуть и посвятить время себе. '
+      'Погрузитесь в атмосферу гармонии, насладитесь искусством балийского массажа и заботой наших мастеров. '
       'Пусть эти мгновения подарят вам спокойствие и лёгкость.')
 
 
@@ -32,9 +32,9 @@ CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 .card{{position:relative;width:150mm;height:100mm;background:{PAPER};color:{RED};font-family:PF,serif;font-style:italic;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;-webkit-font-smoothing:antialiased}}
-.logo{{margin-bottom:6.5mm}}
-p{{font-size:8.6pt;line-height:1.45;letter-spacing:.005em}}
-.orn{{display:flex;align-items:center;gap:2.2mm;margin:4.2mm 0}}
+.logo{{margin-bottom:8mm}}
+p{{font-size:7.9pt;line-height:1.55;letter-spacing:0;max-width:132mm;text-wrap:balance}}
+.orn{{display:flex;align-items:center;gap:2.2mm;margin:5.5mm 0}}
 .orn i{{display:block;width:14mm;height:.2mm;background:{RED};opacity:.55}}
 .orn b{{display:block;width:1.3mm;height:1.3mm;background:{RED};transform:rotate(45deg);opacity:.8}}
 '''
