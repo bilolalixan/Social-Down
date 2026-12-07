@@ -15,18 +15,20 @@ GROUPS = [
 
 
 def css(bg, ink):
-    return f'''@font-face{{font-family:PB;src:url(PlayfairDisplay-700.ttf)}}
+    return f'''@font-face{{font-family:CG;src:url(Cormorant_Garamond_wght_500.ttf)}}
+@font-face{{font-family:CGI;src:url(Cormorant_Garamond_ital_wght_1_400.ttf)}}
 @font-face{{font-family:GV;src:url(GreatVibes.ttf)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 .card{{position:relative;width:{W}mm;height:{H}mm;overflow:hidden;background:{bg};color:{ink};text-align:center;-webkit-font-smoothing:antialiased}}
 .f1{{position:absolute;inset:4.5mm;border:1.1mm solid {ink}}}
 .f2{{position:absolute;inset:6.8mm;border:.3mm solid {ink}}}
-.big{{position:absolute;left:0;right:0;top:24mm;font-family:GV;font-size:46pt;line-height:1}}
-.list{{position:absolute;left:12mm;right:12mm;top:62mm}}
-.grp{{margin-bottom:6mm}}
+.big{{position:absolute;left:0;right:0;top:27mm;font-family:CGI;font-size:40pt;line-height:.95;letter-spacing:-.01em}}
+.sub{{position:absolute;left:0;right:0;top:58mm;font-family:CG;font-size:8pt;letter-spacing:.34em;text-indent:.34em}}
+.list{{position:absolute;left:12mm;right:12mm;top:78mm}}
+.grp{{margin-bottom:7.5mm}}
 .it{{margin-bottom:3mm}}
-.nm{{font-family:PB;font-size:9.6pt;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}}
-.pr{{font-family:"Inter","Inter Display",sans-serif;font-size:7.6pt;letter-spacing:.06em;margin-top:.8mm;opacity:.88}}
+.nm{{font-family:CG;font-size:10.6pt;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}}
+.pr{{font-family:CGI;font-size:10pt;margin-top:.5mm;opacity:.9}}
 .sig{{position:absolute;left:0;right:0;bottom:22mm}}
 .sig .s{{font-family:GV;font-size:19pt;line-height:1}}
 .sig .d{{font-family:PB;font-size:6.6pt;letter-spacing:.14em;margin-top:1.2mm}}
@@ -35,8 +37,8 @@ def css(bg, ink):
 
 def card():
     body = ''.join('<div class="grp">' + ''.join(f'<div class="it"><div class="nm">{n}</div><div class="pr">{p}</div></div>' for n, p in g) + '</div>' for g in GROUPS)
-    return ('<div class="card"><div class="f1"></div><div class="f2"></div><div class="big">Меню</div>'
-            f'<div class="list">{body}</div><div class="sig"><div class="s">Чудеса Алисы</div><div class="d">НОВОГОДНЕЕ МЕНЮ</div></div></div>')
+    return ('<div class="card"><div class="f1"></div><div class="f2"></div><div class="big">Чудеса<br>Алисы</div><div class="sub">НОВОГОДНЕЕ МЕНЮ</div>'
+            f'<div class="list">{body}</div></div>')
 
 
 TW, TH = W + 2 * (BL + SL), H + 2 * (BL + SL)
