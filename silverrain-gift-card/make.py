@@ -22,17 +22,24 @@ RU = ('Этот подарок — приглашение отдохнуть и 
 
 def card():
     return (f'<div class="card">'
-            f'<div class="logo">{logo(15, 30)}</div>'
+            f'<div class="logo">{logo(11.5, 23)}</div>'
             f'<p>{UZ}</p>'
             '<div class="orn"><i></i><b></b><i></i></div>'
-            f'<p>{RU}</p></div>')
+            f'<p>{RU}</p>'
+            '<div class="sig"><div class="s1">С теплом и заботой,</div><div class="s2"><i></i><span>Silver Rain</span><i></i></div></div></div>')
 
 
 CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
+@font-face{{font-family:PR;src:url(Playfair_Display_regular.ttf)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 .card{{position:relative;width:150mm;height:100mm;background:{PAPER};color:{RED};font-family:PF,serif;font-style:italic;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;-webkit-font-smoothing:antialiased}}
-.logo{{margin-bottom:8mm}}
+.logo{{margin-bottom:6mm}}
+.sig{{margin-top:6.5mm}}
+.s1{{font-size:8.6pt;line-height:1.2}}
+.s2{{display:flex;align-items:center;gap:3mm;margin-top:.8mm}}
+.s2 span{{font-family:PR,serif;font-style:normal;font-size:10pt;letter-spacing:.12em}}
+.s2 i{{display:block;width:12mm;height:.2mm;background:{RED};opacity:.55}}
 p{{font-size:7.9pt;line-height:1.55;letter-spacing:0;max-width:132mm;text-wrap:balance}}
 .orn{{display:flex;align-items:center;gap:2.2mm;margin:5.5mm 0}}
 .orn i{{display:block;width:14mm;height:.2mm;background:{RED};opacity:.55}}
