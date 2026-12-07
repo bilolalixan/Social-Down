@@ -15,20 +15,20 @@ GROUPS = [
 
 
 def css(bg, ink):
-    return f'''@font-face{{font-family:CG;src:url(Cormorant_Garamond_wght_500.ttf)}}
-@font-face{{font-family:CGI;src:url(Cormorant_Garamond_ital_wght_1_400.ttf)}}
+    return f'''@font-face{{font-family:CG;src:url(Playfair_Display_wght_400.ttf)}}
+@font-face{{font-family:CGI;src:url(Playfair_Display_ital_1.ttf)}}
 @font-face{{font-family:GV;src:url(GreatVibes.ttf)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 .card{{position:relative;width:{W}mm;height:{H}mm;overflow:hidden;background:{bg};color:{ink};text-align:center;-webkit-font-smoothing:antialiased}}
 .f1{{position:absolute;inset:4.5mm;border:1.1mm solid {ink}}}
 .f2{{position:absolute;inset:6.8mm;border:.3mm solid {ink}}}
-.big{{position:absolute;left:0;right:0;top:27mm;font-family:CGI;font-size:40pt;line-height:.95;letter-spacing:-.01em}}
-.sub{{position:absolute;left:0;right:0;top:58mm;font-family:CG;font-size:8pt;letter-spacing:.34em;text-indent:.34em}}
+.big{{position:absolute;left:0;right:0;top:27mm;font-family:CGI;font-size:34pt;line-height:1.05;letter-spacing:-.01em}}
+.sub{{position:absolute;left:0;right:0;top:58mm;font-family:CG;font-size:7pt;letter-spacing:.3em;text-indent:.3em}}
 .list{{position:absolute;left:12mm;right:12mm;top:78mm}}
 .grp{{margin-bottom:7.5mm}}
 .it{{margin-bottom:3mm}}
-.nm{{font-family:CG;font-size:10.6pt;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}}
-.pr{{font-family:CGI;font-size:10pt;margin-top:.5mm;opacity:.9}}
+.nm{{font-family:CG;font-size:9.4pt;letter-spacing:.07em;text-transform:uppercase;line-height:1.2}}
+.pr{{font-family:CGI;font-size:9pt;margin-top:.8mm;opacity:.9}}
 .sig{{position:absolute;left:0;right:0;bottom:22mm}}
 .sig .s{{font-family:GV;font-size:19pt;line-height:1}}
 .sig .d{{font-family:PB;font-size:6.6pt;letter-spacing:.14em;margin-top:1.2mm}}
