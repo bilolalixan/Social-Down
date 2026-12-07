@@ -9,7 +9,8 @@ PAPER = '#fbf8f1'
 
 def logo(drop_mm, word_mm):
     return (f'<svg style="display:block;margin:0 auto" width="{sw*drop_mm/sh:.2f}mm" height="{drop_mm}mm" viewBox="0 0 {sw} {sh}" fill="{RED}"><path fill-rule="evenodd" d="{sd}"/></svg>'
-            f'<svg style="display:block;margin:2.4mm auto 0" width="{word_mm}mm" height="{wh*word_mm/ww:.2f}mm" viewBox="0 0 {ww} {wh}" fill="{RED}"><path fill-rule="evenodd" d="{wd}"/></svg>')
+            f'<svg style="display:block;margin:1.7mm auto 0" width="{word_mm}mm" height="{wh*word_mm/ww:.2f}mm" viewBox="0 0 {ww} {wh}" fill="{RED}"><path fill-rule="evenodd" d="{wd}"/></svg>'
+            '<div class="hc">HEALTH CENTER</div>')
 
 
 UZ = ('Ushbu sovgʻa — kundalik tashvishlardan biroz uzoqlashib, dam olish va oʻzingizga vaqt ajratish uchun taklifdir. '
@@ -35,6 +36,7 @@ CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
 .card{{position:relative;width:150mm;height:100mm;background:{PAPER};color:{RED};font-family:PF,serif;font-style:italic;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;-webkit-font-smoothing:antialiased}}
 .logo{{margin-bottom:6mm}}
+.hc{{margin-top:1mm;font-family:'Inter Display','Inter',sans-serif;font-style:normal;font-weight:500;font-size:3.5pt;letter-spacing:.2em;text-indent:.2em;text-align:center}}
 .sig{{margin-top:6.5mm}}
 .s1{{font-size:8.6pt;line-height:1.2}}
 .s2{{display:flex;align-items:center;gap:3mm;margin-top:.8mm}}
