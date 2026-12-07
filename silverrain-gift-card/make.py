@@ -29,7 +29,7 @@ def card():
             '<div class="orn"><i></i><b></b><i></i></div>'
             '<div class="hd">Hurmatli mehmon!</div>'
             f'<p>{UZ}</p>'
-            '<div class="sig"><div class="s2"><i></i><span>С теплом и заботой · Mehr va eʼtibor bilan, Silver Rain</span><i></i></div></div></div>')
+            '<div class="sig"><div class="s2"><span>С теплом и заботой · Mehr va eʼtibor bilan, Silver Rain</span></div></div></div>')
 
 
 CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
@@ -43,7 +43,7 @@ CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
 .sig{{margin-top:5mm}}
 .s1{{font-size:8.6pt;line-height:1.2}}
 .s2{{display:flex;align-items:center;gap:3mm;margin-top:.8mm}}
-.s2 span{{font-size:9pt}}
+.s2 span{{font-size:7.6pt;opacity:.85}}
 .s2 i{{display:block;width:12mm;height:.2mm;background:{RED};opacity:.55}}
 p{{font-size:7.6pt;line-height:1.5;letter-spacing:0;max-width:132mm;text-wrap:balance}}
 .orn{{display:flex;align-items:center;gap:2.2mm;margin:3.8mm 0}}
