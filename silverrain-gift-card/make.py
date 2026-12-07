@@ -15,19 +15,21 @@ def logo(drop_mm, word_mm):
 
 UZ = ('Ushbu sovgʻa — kundalik tashvishlardan biroz uzoqlashib, dam olish va oʻzingizga vaqt ajratish uchun taklifdir. '
       'Bali massaji sanʼati, ustalarimizning mehrli qoʻllari va betakror muhitimizdan bahramand boʻling. '
-      'Ushbu lahzalar sizga huzur va yengillik bagʻishlasin.')
-RU = ('Этот подарок — приглашение отдохнуть и посвятить время себе. '
+      'Ushbu lahzalar sizga huzur, yengillik va yangi kuch bagʻishlasin.')
+RU = ('Этот подарок — приглашение остановиться, отдохнуть и посвятить время себе. '
       'Погрузитесь в атмосферу гармонии, насладитесь искусством балийского массажа и заботой наших мастеров. '
-      'Пусть эти мгновения подарят вам спокойствие и лёгкость.')
+      'Пусть эти мгновения станут вашим временем наслаждения и восстановления.')
 
 
 def card():
     return (f'<div class="card">'
             f'<div class="logo">{logo(13, 16.5)}</div>'
-            f'<p>{UZ}</p>'
-            '<div class="orn"><i></i><b></b><i></i></div>'
+            '<div class="hd">Дорогой гость!</div>'
             f'<p>{RU}</p>'
-            '<div class="sig"><div class="s2"><i></i><span>С теплом и заботой, Silver Rain</span><i></i></div></div></div>')
+            '<div class="orn"><i></i><b></b><i></i></div>'
+            '<div class="hd">Hurmatli mehmon!</div>'
+            f'<p>{UZ}</p>'
+            '<div class="sig"><div class="s2"><i></i><span>С теплом и заботой · Mehr va eʼtibor bilan, Silver Rain</span><i></i></div></div></div>')
 
 
 CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
@@ -35,15 +37,16 @@ CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 .card{{position:relative;width:150mm;height:100mm;background:{PAPER};color:{RED};font-family:PF,serif;font-style:italic;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;-webkit-font-smoothing:antialiased}}
-.logo{{margin-bottom:6mm}}
+.logo{{margin-bottom:4.5mm}}
+.hd{{font-size:10.5pt;margin-bottom:1.6mm}}
 .hc{{margin-top:1mm;font-family:'Inter Display','Inter',sans-serif;font-style:normal;font-weight:500;font-size:3.5pt;letter-spacing:.2em;text-indent:.2em;text-align:center}}
-.sig{{margin-top:6.5mm}}
+.sig{{margin-top:5mm}}
 .s1{{font-size:8.6pt;line-height:1.2}}
 .s2{{display:flex;align-items:center;gap:3mm;margin-top:.8mm}}
 .s2 span{{font-size:9pt}}
 .s2 i{{display:block;width:12mm;height:.2mm;background:{RED};opacity:.55}}
-p{{font-size:7.9pt;line-height:1.55;letter-spacing:0;max-width:132mm;text-wrap:balance}}
-.orn{{display:flex;align-items:center;gap:2.2mm;margin:5.5mm 0}}
+p{{font-size:7.6pt;line-height:1.5;letter-spacing:0;max-width:132mm;text-wrap:balance}}
+.orn{{display:flex;align-items:center;gap:2.2mm;margin:3.8mm 0}}
 .orn i{{display:block;width:14mm;height:.2mm;background:{RED};opacity:.55}}
 .orn b{{display:block;width:1.3mm;height:1.3mm;background:{RED};transform:rotate(45deg);opacity:.8}}
 '''
