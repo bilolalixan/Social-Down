@@ -38,9 +38,9 @@ CSS = f'''@font-face{{font-family:PF;src:url(Playfair_Display_ital_1.ttf)}}
 .card{{position:relative;width:150mm;height:100mm;background:{PAPER};color:{RED};font-family:PF,serif;font-style:italic;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;-webkit-font-smoothing:antialiased}}
 .logo{{margin-bottom:4.5mm}}
-.wm{{margin-top:1.6mm;font-family:'Inter Display','Inter',sans-serif;font-style:normal;font-weight:400;font-size:9.6pt;line-height:1;letter-spacing:.06em;text-indent:.06em;text-align:center}}
+.wm{{margin-top:1.4mm;font-family:'Inter Display','Inter',sans-serif;font-style:normal;font-weight:400;font-size:6.8pt;line-height:1;letter-spacing:.03em;text-indent:.03em;text-align:center}}
 .hd{{font-size:10.5pt;margin-bottom:1.6mm}}
-.hc{{margin-top:.4mm;line-height:1.2;font-family:'Inter Display','Inter',sans-serif;font-style:normal;font-weight:500;font-size:3.5pt;letter-spacing:.2em;text-indent:.2em;text-align:center}}
+.hc{{margin-top:.4mm;line-height:1.2;font-family:'Inter Display','Inter',sans-serif;font-style:normal;font-weight:500;font-size:3.1pt;letter-spacing:.16em;text-indent:.16em;text-align:center}}
 .sig{{margin-top:5mm}}
 .s1{{font-size:8.6pt;line-height:1.2}}
 .s2{{display:flex;align-items:center;gap:3mm;margin-top:.8mm}}
