@@ -9,7 +9,7 @@ PAPER = '#fbf8f1'
 
 def logo(drop_mm, word_mm):
     return (f'<svg style="display:block;margin:0 auto" width="{sw*drop_mm/sh:.2f}mm" height="{drop_mm}mm" viewBox="0 0 {sw} {sh}" fill="{RED}"><path fill-rule="evenodd" d="{sd}"/></svg>'
-            f'<svg style="display:block;margin:2.2mm auto 0" width="{word_mm}mm" height="{wh*word_mm/ww:.2f}mm" viewBox="0 0 {ww} {wh}" fill="{RED}"><path fill-rule="evenodd" d="{wd}"/></svg>')
+            f'<svg style="display:block;margin:2.4mm auto 0" width="{word_mm}mm" height="{wh*word_mm/ww:.2f}mm" viewBox="0 0 {ww} {wh}" fill="{RED}"><path fill-rule="evenodd" d="{wd}"/></svg>')
 
 
 UZ = ('Ushbu sovgʻa — kundalik tashvishlardan biroz uzoqlashib, dam olish va oʻzingizga vaqt ajratish uchun taklifdir. '
@@ -22,7 +22,7 @@ RU = ('Этот подарок — приглашение отдохнуть и 
 
 def card():
     return (f'<div class="card">'
-            f'<div class="logo">{logo(11.5, 23)}</div>'
+            f'<div class="logo">{logo(13, 16.5)}</div>'
             f'<p>{UZ}</p>'
             '<div class="orn"><i></i><b></b><i></i></div>'
             f'<p>{RU}</p>'
