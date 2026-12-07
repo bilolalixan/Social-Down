@@ -1,0 +1,14 @@
+const {chromium} = require('/opt/node22/lib/node_modules/playwright');
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({viewport: {width: 375, height: 794}, deviceScaleFactor: 4});
+  await p.goto('file://' + process.cwd() + '/menu2.html');
+  await p.waitForTimeout(700);
+  await p.pdf({path: 'ny-menu-v2-99x210.pdf', width: '99mm', height: '210mm', printBackground: true});
+  await (await p.$('.card')).screenshot({path: 'ny-menu-v2-preview.png'});
+  const q = await b.newPage();
+  await q.goto('file://' + process.cwd() + '/menu2-print.html');
+  await q.waitForTimeout(700);
+  await q.pdf({path: 'ny-menu-v2-PRINT-bleed3mm-cropmarks.pdf', width: '125mm', height: '236mm', printBackground: true});
+  await b.close();
+})();
