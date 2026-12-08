@@ -5,13 +5,13 @@ BL, SL = 3, 10
 CREAM, INK = '#f3e9de', '#111111'
 HOLE, SHADE = '#dccdb8', '#d5c4ae'
 BB = json.load(open('beanberry.json'))
-LOGO_W = 36
+LOGO_W = 100
 
 random.seed(27)
 holes = []
 # area including bleed, in mm relative to the trim box
 x0, y0, x1, y1 = -BL, -BL, W + BL, H + BL
-clear = (W / 2, H / 2, 25, 9)  # keep the logo area free: cx, cy, half-width, half-height
+clear = (W / 2, H / 2, 15, 58)  # keep the logo area free: cx, cy, half-width, half-height
 for _ in range(400000):
     r = random.choice([.35, .45, .55, .65, .8, 1.0, 1.2]) * random.uniform(.9, 1.1)
     cx, cy = random.uniform(x0 - 4, x1 + 4), random.uniform(y0 - 4, y1 + 4)
@@ -37,7 +37,7 @@ def svg_holes(ox, oy):
 
 def logo():
     h = LOGO_W * BB[2] / BB[1]
-    return (f'<svg style="position:absolute;left:{(W-LOGO_W)/2}mm;top:{(H-h)/2:.2f}mm" width="{LOGO_W}mm" height="{h:.2f}mm" '
+    return (f'<svg style="position:absolute;left:{(W-LOGO_W)/2}mm;top:{(H-h)/2:.2f}mm;transform:rotate(-90deg)" width="{LOGO_W}mm" height="{h:.2f}mm" '
             f'viewBox="0 0 {BB[1]} {BB[2]}" fill="{INK}"><path fill-rule="evenodd" d="{BB[0]}"/></svg>')
 
 
