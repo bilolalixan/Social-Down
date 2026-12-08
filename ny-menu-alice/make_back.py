@@ -11,11 +11,14 @@ random.seed(27)
 holes = []
 # area including bleed, in mm relative to the trim box
 x0, y0, x1, y1 = -BL, -BL, W + BL, H + BL
-clear = (W / 2, H / 2, 24, 7)  # keep the logo area free: cx, cy, half-width, half-height
+clear = (W / 2, H / 2, 29, 11.5)  # keep the logo area free: cx, cy, half-width, half-height
 for _ in range(400000):
     r = random.choice([.35, .45, .55, .65, .8, 1.0, 1.2]) * random.uniform(.9, 1.1)
     cx, cy = random.uniform(x0 - 4, x1 + 4), random.uniform(y0 - 4, y1 + 4)
-    if abs(cx - clear[0]) < clear[2] + r and abs(cy - clear[1]) < clear[3] + r:
+    dx, dy = (cx - clear[0]) / clear[2], (cy - clear[1]) / clear[3]
+    th = math.atan2(dy, dx)
+    edge = 1 + .16 * math.sin(3 * th + .7) + .09 * math.sin(5 * th + 2.1) + .05 * math.sin(9 * th + 4)
+    if math.hypot(dx, dy) < edge + random.uniform(-.12, .12):
         continue
     if any(math.hypot(cx - a, cy - b) < r + c + .55 for a, b, c in holes):
         continue
