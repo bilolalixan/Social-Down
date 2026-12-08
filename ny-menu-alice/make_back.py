@@ -3,7 +3,7 @@ import json, random, math
 W, H = 105, 297
 BL, SL = 3, 10
 CREAM, INK = '#f3e9de', '#111111'
-HOLE, SHADE = '#e6d8c6', '#d5c4ae'
+HOLE, SHADE = '#dccdb8', '#d5c4ae'
 BB = json.load(open('beanberry.json'))
 LOGO_W = 36
 
@@ -11,16 +11,16 @@ random.seed(27)
 holes = []
 # area including bleed, in mm relative to the trim box
 x0, y0, x1, y1 = -BL, -BL, W + BL, H + BL
-clear = (W / 2, H / 2, 30, 14)  # keep the logo area free: cx, cy, half-width, half-height
-for _ in range(40000):
-    r = random.choice([.5, .7, .9, 1.1, 1.4, 1.8, 2.3]) * random.uniform(.85, 1.15)
+clear = (W / 2, H / 2, 24, 7)  # keep the logo area free: cx, cy, half-width, half-height
+for _ in range(400000):
+    r = random.choice([.35, .45, .55, .65, .8, 1.0, 1.2]) * random.uniform(.9, 1.1)
     cx, cy = random.uniform(x0 - 4, x1 + 4), random.uniform(y0 - 4, y1 + 4)
     if abs(cx - clear[0]) < clear[2] + r and abs(cy - clear[1]) < clear[3] + r:
         continue
-    if any(math.hypot(cx - a, cy - b) < r + c + 2.2 for a, b, c in holes):
+    if any(math.hypot(cx - a, cy - b) < r + c + .55 for a, b, c in holes):
         continue
     holes.append((cx, cy, r))
-    if len(holes) > 900:
+    if len(holes) > 9000:
         break
 
 
@@ -29,9 +29,8 @@ def svg_holes(ox, oy):
     out = []
     for i, (cx, cy, r) in enumerate(holes):
         x, y = cx + ox, cy + oy
-        rx, ry = r * random.uniform(.85, 1.15), r * random.uniform(.85, 1.15)
-        out.append(f'<ellipse cx="{x:.2f}" cy="{y:.2f}" rx="{rx:.2f}" ry="{ry:.2f}" fill="{HOLE}"/>')
-    return ''.join(out)
+        out.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}"/>')
+    return f'<g fill="{HOLE}">' + ''.join(out) + '</g>'
 
 
 def logo():
