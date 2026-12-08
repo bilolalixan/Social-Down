@@ -1,7 +1,7 @@
 const {chromium} = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch();
-  for (const n of ['burgundy', 'ivory', 'white', 'black']) {
+  for (const n of ['burgundy', 'ivory', 'white', 'black', 'cream-black']) {
     const p = await b.newPage({viewport: {width: 375, height: 794}, deviceScaleFactor: 4});
     await p.goto('file://' + process.cwd() + '/menu3-' + n + '.html');
     await p.waitForTimeout(700);

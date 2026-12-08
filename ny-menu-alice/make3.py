@@ -3,7 +3,7 @@ import sys
 W, H = 99, 210
 BL, SL = 3, 10
 BURG, CREAM = '#5a0f18', '#f3e9de'
-SCHEMES = {'burgundy': (BURG, CREAM), 'ivory': (CREAM, BURG), 'white': ('#ffffff', '#111111'), 'black': ('#0d0d0d', '#ffffff')}
+SCHEMES = {'burgundy': (BURG, CREAM), 'ivory': (CREAM, BURG), 'white': ('#ffffff', '#111111'), 'black': ('#0d0d0d', '#ffffff'), 'cream-black': (CREAM, '#111111')}
 
 GROUPS = [
     [('Капучино на птичьем молоке', '75 000'), ('Чай с крыльями', '65 000')],
