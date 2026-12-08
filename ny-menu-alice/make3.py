@@ -26,7 +26,9 @@ def css(bg, ink):
 .sub{{position:absolute;left:0;right:0;top:59mm;font-family:CG;font-size:7pt;letter-spacing:.3em;text-indent:.3em}}
 .list{{position:absolute;left:12mm;right:12mm;top:74mm}}
 .grp .it:last-child{{margin-bottom:0}}
-.dv{{width:16mm;height:.25mm;background:{ink};opacity:.6;margin:5mm auto}}
+.dv{{display:flex;align-items:center;justify-content:center;gap:1.6mm;margin:4.2mm auto;color:{ink}}}
+.dv i{{display:block;width:9mm;height:.22mm;background:currentColor;opacity:.55}}
+.dv svg{{display:block;width:4.2mm;height:4.2mm}}
 .it{{margin-bottom:3mm}}
 .nm{{font-family:CG;font-size:9.4pt;letter-spacing:.07em;text-transform:uppercase;line-height:1.2}}
 .pr{{font-family:CGI;font-size:9pt;margin-top:.8mm;opacity:.9}}
@@ -37,7 +39,7 @@ def css(bg, ink):
 
 
 def card():
-    body = '<div class="dv"></div>'.join('<div class="grp">' + ''.join(f'<div class="it"><div class="nm">{n}</div><div class="pr">{p}</div></div>' for n, p in g) + '</div>' for g in GROUPS)
+    body = '<div class="dv"><i></i><svg viewBox="0 0 24 24"><path d="M12,12L12.00,2.00M12.00,6.00L9.94,3.55M12.00,6.00L14.06,3.55M12,12L20.66,7.00M17.20,9.00L18.29,5.99M17.20,9.00L20.35,9.56M12,12L20.66,17.00M17.20,15.00L20.35,14.44M17.20,15.00L18.29,18.01M12,12L12.00,22.00M12.00,18.00L14.06,20.45M12.00,18.00L9.94,20.45M12,12L3.34,17.00M6.80,15.00L5.71,18.01M6.80,15.00L3.65,14.44M12,12L3.34,7.00M6.80,9.00L3.65,9.56M6.80,9.00L5.71,5.99" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg><i></i></div>'.join('<div class="grp">' + ''.join(f'<div class="it"><div class="nm">{n}</div><div class="pr">{p}</div></div>' for n, p in g) + '</div>' for g in GROUPS)
     return ('<div class="card"><div class="f1"></div><div class="f2"></div><div class="big">Чудеса<br>Алисы</div><div class="sub">НОВОГОДНЕЕ МЕНЮ</div>'
             f'<div class="list">{body}</div></div>')
 
