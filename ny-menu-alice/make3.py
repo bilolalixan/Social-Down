@@ -26,7 +26,7 @@ def css(bg, ink):
 .ln .big,.ln .sub,.ln .list{{left:11mm;right:0}}
 .bb{{position:absolute;left:5.5mm;top:150mm;width:0;height:0}}
 .bb svg{{position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate(-90deg)}}
-.lg .nm{{font-family:GR;font-size:12.5pt;letter-spacing:.01em;text-transform:none;line-height:1.15}}.lg .pr{{font-family:GRI;font-size:9.5pt;margin-top:.4mm;opacity:.75}}.lg .sub{{font-family:GR;font-size:8pt}}.lg .list{{top:72mm}}.lg .dv{{margin:4mm auto}}
+.lg .nm{{font-family:GR;font-size:12.5pt;letter-spacing:.01em;text-transform:none;line-height:1.15}}.lg .pr{{font-family:GRI;font-size:9.5pt;margin-top:.4mm;opacity:.75}}.lg .big{{font-size:38pt}}.lg .sub{{font-family:GR;font-size:8pt}}.lg .list{{top:72mm}}.lg .dv{{margin:4mm auto}}
 .f1{{position:absolute;inset:4.5mm;border:1.1mm solid {ink}}}
 .f2{{position:absolute;inset:6.8mm;border:.3mm solid {ink}}}
 .big{{position:absolute;left:0;right:0;top:20mm;font-family:CGI;font-size:44pt;line-height:1;letter-spacing:-.01em}}
@@ -51,8 +51,8 @@ BB = _j.load(open('beanberry.json'))
 
 def card(line=False, logo=False):
     body = '<div class="dv"><i></i><svg viewBox="0 0 24 24"><path d="M12,12L12.00,2.00M12.00,6.00L9.94,3.55M12.00,6.00L14.06,3.55M12,12L20.66,7.00M17.20,9.00L18.29,5.99M17.20,9.00L20.35,9.56M12,12L20.66,17.00M17.20,15.00L20.35,14.44M17.20,15.00L18.29,18.01M12,12L12.00,22.00M12.00,18.00L14.06,20.45M12.00,18.00L9.94,20.45M12,12L3.34,17.00M6.80,15.00L5.71,18.01M6.80,15.00L3.65,14.44M12,12L3.34,7.00M6.80,9.00L3.65,9.56M6.80,9.00L5.71,5.99" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg><i></i></div>'.join('<div class="grp">' + ''.join(f'<div class="it"><div class="nm">{n}</div><div class="pr">{p}</div></div>' for n, p in g) + '</div>' for g in GROUPS)
-    return ('<div class="card' + (' ln' if line else '') + (' lg' if logo else '') + '">' + ('<div class="vl"></div>' if line else '<div class="f1"></div><div class="f2"></div>') + '<div class="big">Чудеса<br>Алисы</div><div class="sub">НОВОГОДНЕЕ МЕНЮ</div>'
-            f'<div class="list">{body}</div>' + (f'<div class="bb"><svg viewBox="0 0 {BB[1]} {BB[2]}" width="34mm" height="{34*BB[2]/BB[1]:.2f}mm" fill="currentColor"><path fill-rule="evenodd" d="{BB[0]}"/></svg></div>' if logo else '') + '</div>')
+    return ('<div class="card' + (' ln' if line else '') + (' lg' if logo else '') + '">' + ('<div class="vl"></div>' if line else '<div class="f1"></div><div class="f2"></div>') + (('<div class="big">Новогоднее<br>меню</div><div class="sub">ЧУДЕСА АЛИСЫ</div>') if logo else '<div class="big">Чудеса<br>Алисы</div><div class="sub">НОВОГОДНЕЕ МЕНЮ</div>')
+            + f'<div class="list">{body}</div>' + (f'<div class="bb"><svg viewBox="0 0 {BB[1]} {BB[2]}" width="34mm" height="{34*BB[2]/BB[1]:.2f}mm" fill="currentColor"><path fill-rule="evenodd" d="{BB[0]}"/></svg></div>' if logo else '') + '</div>')
 
 
 TW, TH = W + 2 * (BL + SL), H + 2 * (BL + SL)
