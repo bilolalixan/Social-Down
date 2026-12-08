@@ -3,7 +3,7 @@ import sys
 W, H = 99, 210
 BL, SL = 3, 10
 BURG, CREAM = '#5a0f18', '#f3e9de'
-SCHEMES = {'burgundy': (BURG, CREAM), 'ivory': (CREAM, BURG), 'white': ('#ffffff', '#111111'), 'black': ('#0d0d0d', '#ffffff'), 'cream-black': (CREAM, '#111111')}
+SCHEMES = {'burgundy': (BURG, CREAM), 'ivory': (CREAM, BURG), 'white': ('#ffffff', '#111111'), 'black': ('#0d0d0d', '#ffffff'), 'cream-black': (CREAM, '#111111'), 'burgundy-line': (BURG, CREAM)}
 
 GROUPS = [
     [('Капучино на птичьем молоке', '75 000'), ('Чай с крыльями', '65 000')],
@@ -20,6 +20,8 @@ def css(bg, ink):
 @font-face{{font-family:GV;src:url(GreatVibes.ttf)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 .card{{position:relative;width:{W}mm;height:{H}mm;overflow:hidden;background:{bg};color:{ink};text-align:center;-webkit-font-smoothing:antialiased}}
+.vl{{position:absolute;left:11mm;top:-4mm;bottom:-4mm;width:.3mm;background:{ink}}}
+.ln .big,.ln .sub,.ln .list{{left:11mm;right:0}}
 .f1{{position:absolute;inset:4.5mm;border:1.1mm solid {ink}}}
 .f2{{position:absolute;inset:6.8mm;border:.3mm solid {ink}}}
 .big{{position:absolute;left:0;right:0;top:20mm;font-family:CGI;font-size:44pt;line-height:1;letter-spacing:-.01em}}
@@ -38,9 +40,9 @@ def css(bg, ink):
 '''
 
 
-def card():
+def card(line=False):
     body = '<div class="dv"><i></i><svg viewBox="0 0 24 24"><path d="M12,12L12.00,2.00M12.00,6.00L9.94,3.55M12.00,6.00L14.06,3.55M12,12L20.66,7.00M17.20,9.00L18.29,5.99M17.20,9.00L20.35,9.56M12,12L20.66,17.00M17.20,15.00L20.35,14.44M17.20,15.00L18.29,18.01M12,12L12.00,22.00M12.00,18.00L14.06,20.45M12.00,18.00L9.94,20.45M12,12L3.34,17.00M6.80,15.00L5.71,18.01M6.80,15.00L3.65,14.44M12,12L3.34,7.00M6.80,9.00L3.65,9.56M6.80,9.00L5.71,5.99" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg><i></i></div>'.join('<div class="grp">' + ''.join(f'<div class="it"><div class="nm">{n}</div><div class="pr">{p}</div></div>' for n, p in g) + '</div>' for g in GROUPS)
-    return ('<div class="card"><div class="f1"></div><div class="f2"></div><div class="big">Чудеса<br>Алисы</div><div class="sub">НОВОГОДНЕЕ МЕНЮ</div>'
+    return ('<div class="card' + (' ln' if line else '') + '">' + ('<div class="vl"></div>' if line else '<div class="f1"></div><div class="f2"></div>') + '<div class="big">Чудеса<br>Алисы</div><div class="sub">НОВОГОДНЕЕ МЕНЮ</div>'
             f'<div class="list">{body}</div></div>')
 
 
@@ -53,9 +55,9 @@ for y in (o, o + H):
     mk += f'<line x1="0" y1="{y}" x2="{SL-1}" y2="{y}"/><line x1="{TW-SL+1}" y1="{y}" x2="{TW}" y2="{y}"/>'
 for name, (bg, ink) in SCHEMES.items():
     c = css(bg, ink)
-    open(f'menu3-{name}.html', 'w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{c}@page{{size:{W}mm {H}mm;margin:0}}html,body{{background:{bg}}}</style></head><body>{card()}</body></html>')
+    open(f'menu3-{name}.html', 'w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{c}@page{{size:{W}mm {H}mm;margin:0}}html,body{{background:{bg}}}</style></head><body>{card(name.endswith('-line'))}</body></html>')
     open(f'menu3-{name}-print.html', 'w').write(
         f'<!doctype html><html><head><meta charset="utf-8"><style>{c}@page{{size:{TW}mm {TH}mm;margin:0}}html,body{{background:#fff}}'
         f'.bl{{position:absolute;left:{SL}mm;top:{SL}mm;width:{W+2*BL}mm;height:{H+2*BL}mm;background:{bg}}}.card{{position:absolute;left:{o}mm;top:{o}mm}}'
-        f'.mk{{position:absolute;left:0;top:0}}</style></head><body><div class="bl"></div>{card()}'
+        f'.mk{{position:absolute;left:0;top:0}}.blv{{position:absolute;left:{o+11}mm;top:{SL}mm;width:.3mm;height:{H+2*BL}mm;background:{ink}}}</style></head><body><div class="bl"></div>' + ('<div class="blv"></div>' if name.endswith('-line') else '') + f'{card(name.endswith('-line'))}'
         f'<svg class="mk" width="{TW}mm" height="{TH}mm" viewBox="0 0 {TW} {TH}"><g stroke="#000" stroke-width=".15">{mk}</g></svg></body></html>')
