@@ -12,26 +12,25 @@ holes = []
 # area including bleed, in mm relative to the trim box
 x0, y0, x1, y1 = -BL, -BL, W + BL, H + BL
 clear = (W / 2, H / 2, 30, 14)  # keep the logo area free: cx, cy, half-width, half-height
-for _ in range(6000):
-    r = random.choice([1.2, 1.6, 2.2, 3, 3.8, 4.8, 6, 7.5, 9.5]) * random.uniform(.85, 1.15)
+for _ in range(40000):
+    r = random.choice([.5, .7, .9, 1.1, 1.4, 1.8, 2.3]) * random.uniform(.85, 1.15)
     cx, cy = random.uniform(x0 - 4, x1 + 4), random.uniform(y0 - 4, y1 + 4)
     if abs(cx - clear[0]) < clear[2] + r and abs(cy - clear[1]) < clear[3] + r:
         continue
-    if any(math.hypot(cx - a, cy - b) < r + c + 1.6 for a, b, c in holes):
+    if any(math.hypot(cx - a, cy - b) < r + c + 2.2 for a, b, c in holes):
         continue
     holes.append((cx, cy, r))
-    if len(holes) > 260:
+    if len(holes) > 900:
         break
 
 
 def svg_holes(ox, oy):
+    random.seed(5)
     out = []
     for i, (cx, cy, r) in enumerate(holes):
         x, y = cx + ox, cy + oy
-        out.append(f'<clipPath id="c{i}"><circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}"/></clipPath>'
-                   f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="{HOLE}"/>'
-                   f'<circle cx="{x+r*.28:.2f}" cy="{y+r*.3:.2f}" r="{r:.2f}" fill="{CREAM}" clip-path="url(#c{i})" opacity=".55"/>'
-                   f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="none" stroke="{SHADE}" stroke-width=".18"/>')
+        rx, ry = r * random.uniform(.85, 1.15), r * random.uniform(.85, 1.15)
+        out.append(f'<ellipse cx="{x:.2f}" cy="{y:.2f}" rx="{rx:.2f}" ry="{ry:.2f}" fill="{HOLE}"/>')
     return ''.join(out)
 
 
