@@ -3,7 +3,7 @@ import sys
 W, H = 99, 210
 BL, SL = 3, 10
 BURG, CREAM = '#5a0f18', '#f3e9de'
-SCHEMES = {'burgundy': (BURG, CREAM), 'ivory': (CREAM, BURG)}
+SCHEMES = {'burgundy': (BURG, CREAM), 'ivory': (CREAM, BURG), 'white': ('#ffffff', '#111111')}
 
 GROUPS = [
     [('Капучино на птичьем молоке', '75 000'), ('Чай с крыльями', '65 000')],
@@ -22,10 +22,11 @@ def css(bg, ink):
 .card{{position:relative;width:{W}mm;height:{H}mm;overflow:hidden;background:{bg};color:{ink};text-align:center;-webkit-font-smoothing:antialiased}}
 .f1{{position:absolute;inset:4.5mm;border:1.1mm solid {ink}}}
 .f2{{position:absolute;inset:6.8mm;border:.3mm solid {ink}}}
-.big{{position:absolute;left:0;right:0;top:27mm;font-family:CGI;font-size:34pt;line-height:1.05;letter-spacing:-.01em}}
-.sub{{position:absolute;left:0;right:0;top:58mm;font-family:CG;font-size:7pt;letter-spacing:.3em;text-indent:.3em}}
-.list{{position:absolute;left:12mm;right:12mm;top:78mm}}
-.grp{{margin-bottom:7.5mm}}
+.big{{position:absolute;left:0;right:0;top:20mm;font-family:CGI;font-size:44pt;line-height:1;letter-spacing:-.01em}}
+.sub{{position:absolute;left:0;right:0;top:59mm;font-family:CG;font-size:7pt;letter-spacing:.3em;text-indent:.3em}}
+.list{{position:absolute;left:12mm;right:12mm;top:74mm}}
+.grp .it:last-child{{margin-bottom:0}}
+.dv{{width:16mm;height:.25mm;background:{ink};opacity:.6;margin:5mm auto}}
 .it{{margin-bottom:3mm}}
 .nm{{font-family:CG;font-size:9.4pt;letter-spacing:.07em;text-transform:uppercase;line-height:1.2}}
 .pr{{font-family:CGI;font-size:9pt;margin-top:.8mm;opacity:.9}}
@@ -36,7 +37,7 @@ def css(bg, ink):
 
 
 def card():
-    body = ''.join('<div class="grp">' + ''.join(f'<div class="it"><div class="nm">{n}</div><div class="pr">{p}</div></div>' for n, p in g) + '</div>' for g in GROUPS)
+    body = '<div class="dv"></div>'.join('<div class="grp">' + ''.join(f'<div class="it"><div class="nm">{n}</div><div class="pr">{p}</div></div>' for n, p in g) + '</div>' for g in GROUPS)
     return ('<div class="card"><div class="f1"></div><div class="f2"></div><div class="big">Чудеса<br>Алисы</div><div class="sub">НОВОГОДНЕЕ МЕНЮ</div>'
             f'<div class="list">{body}</div></div>')
 
