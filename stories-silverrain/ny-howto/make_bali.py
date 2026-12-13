@@ -28,15 +28,14 @@ def doc(bg,blur,body,grad):
 <div class="z top"><div>Silver Rain Bali</div><div class="d">Est. 2011</div></div>{body}</section></body></html>'''
 G_STEP='linear-gradient(180deg,rgba(2,14,8,.55) 0%,rgba(2,14,8,.35) 40%,rgba(2,14,8,.55) 100%)'
 def step(n,bg,title,text,shot):
-    return doc(bg,True,f'''<div class="z" style="top:350px;left:80px;right:80px"><div class="step">Шаг {n} из 5</div>
+    return doc(bg,True,f'''<div class="z" style="top:350px;left:80px;right:80px"><div class="step">Шаг {n} из 3</div>
 <div class="h">{title}</div><div class="p">{text}</div></div>
 <div class="phone" style="top:{800 if len(text)>95 else 760}px"><div class="scr"><img src="{shot}.png"></div></div>''',G_STEP)
 S=[]
 S.append(doc('gift',False,'''<div class="z" style="left:80px;right:80px;top:350px"><div class="step">Новогодние подарки</div>
 <div class="h" style="font-size:96px;line-height:1.02">Как забронировать новогодний подарок?</div>
-<div class="p" style="font-size:36px;margin-top:34px">5 простых шагов на сайте <b>silverrain.asia</b> — займёт всего пару минут.</div></div>''',
+<div class="p" style="font-size:36px;margin-top:34px">3 простых шага на сайте <b>silverrain.asia</b> — займёт всего пару минут.</div></div>''',
 'linear-gradient(180deg,rgba(2,14,8,.92) 0%,rgba(2,14,8,.85) 30%,rgba(2,14,8,.35) 52%,rgba(0,0,0,0) 68%,rgba(0,0,0,.25) 100%)'))
-S.append(step(1,'bed','Откройте раздел «Пакеты»','На сайте <b>silverrain.asia/packages</b> выберите вкладку <b>«Silver Rain Bali»</b> — там все новогодние пакеты.','bali-a-packages'))
 S.append(doc('robe',True,'''<div class="z" style="top:350px;left:80px;right:80px"><div class="step">Новогодние пакеты</div>
 <div class="h">Выберите подходящий подарок</div>
 <ul class="rows">
@@ -45,15 +44,14 @@ S.append(doc('robe',True,'''<div class="z" style="top:350px;left:80px;right:80px
 <li><h3>The Trio <span>5 700 000 сум</span></h3><p>Для троих · 180 минут · VIP-зона<br>Пилинг и массаж на выбор, all inclusive</p></li>
 </ul>
 <div class="p" style="margin-top:34px">Каждому гостю — <b>новогодний подарок от Bali.</b></div></div>''',G_STEP))
-S.append(step(2,'duo','Нажмите «Выбрать пакет»','Под каждым пакетом есть кнопка бронирования — она откроет страницу записи.','bali-c-button'))
-S.append(step(3,'towels','Выберите филиал Silver Rain Bali','На странице <b>silverrain.asia/booking</b> в разделе «Филиал» отметьте <b>Silver Rain Bali</b>.','bali-d-filial'))
-S.append(step(4,'gift','Отметьте подарок во вкладке «Новогодние»','В разделе «Услуга» откройте вкладку «Новогодние» и выберите пакет.','bali-f-choose'))
-S.append(step(5,'trio','Оставьте имя и номер телефона','Заполните контакты и нажмите <b>«Записаться онлайн»</b>.','bali-g-contacts'))
+S.append(step(1,'towels','Выберите филиал Silver Rain Bali','Откройте <b>silverrain.asia/booking</b> и в разделе «Филиал» отметьте <b>Silver Rain Bali</b>.','bali-d-filial'))
+S.append(step(2,'gift','Отметьте подарок во вкладке «Новогодние»','В разделе «Услуга» откройте вкладку «Новогодние» и выберите пакет.','bali-f-choose'))
+S.append(step(3,'trio','Оставьте имя и номер телефона','Заполните контакты и нажмите <b>«Записаться онлайн»</b>.','bali-g-contacts'))
 S.append(doc('duo',False,'''<div class="z" style="left:80px;right:80px;top:350px"><div class="step">Готово</div>
 <div class="h" style="font-size:92px;line-height:1.02">Администратор свяжется с вами</div>
 <div class="p" style="font-size:36px;margin-top:30px">и забронирует подарок. Если остались вопросы — позвоните нам.</div>
 <div style="margin-top:40px;font-size:54px;font-weight:400;letter-spacing:-.03em">+998 99 789 49 99</div>
-<div class="url">silverrain.asia/packages</div></div>''',
+<div class="url">silverrain.asia/booking</div></div>''',
 'linear-gradient(180deg,rgba(2,14,8,.92) 0%,rgba(2,14,8,.85) 30%,rgba(2,14,8,.35) 52%,rgba(0,0,0,0) 68%,rgba(0,0,0,.25) 100%)'))
 for i,s in enumerate(S,1):open(f'b{i}.html','w').write(s)
 print(len(S))
