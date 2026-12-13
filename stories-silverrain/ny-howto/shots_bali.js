@@ -1,0 +1,27 @@
+// Bali: run after the site lists New Year packages for Silver Rain Bali
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+const HL='outline:5px solid #E2B34A;outline-offset:4px;box-shadow:0 0 0 14px rgba(226,179,74,.25)';
+const hl=(l)=>l.evaluate((e,h)=>e.setAttribute('style',(e.getAttribute('style')||'')+';'+h),HL);
+const unhl=(l)=>l.evaluate(e=>e.setAttribute('style',''));
+const hideFixed=p=>p.evaluate(()=>{for(const e of document.querySelectorAll('body *')){const s=getComputedStyle(e);if((s.position==='fixed'||s.position==='sticky')&&e.tagName!=='HEADER'&&!e.closest('header'))e.style.display='none'}});
+const go=async(p,l,o)=>{await l.evaluate((e,o)=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-o),o);await p.waitForTimeout(900)};
+(async()=>{const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});const p=await c.newPage();
+await p.goto('https://silverrain.asia/packages',{waitUntil:'networkidle',timeout:60000}).catch(()=>{});await p.waitForTimeout(2500);await hideFixed(p);
+const tabB=p.getByText('Silver Rain Bali',{exact:true}).first();await tabB.click();await p.waitForTimeout(1500);
+await hl(tabB);await p.evaluate(()=>window.scrollTo(0,0));await p.waitForTimeout(500);await p.screenshot({path:'bali-a-packages.png'});await unhl(tabB);
+const btn=p.getByText('Выбрать пакет').first();await go(p,btn,560);await hl(btn.locator('xpath=ancestor-or-self::*[self::a or self::button][1]'));
+await p.screenshot({path:'bali-c-button.png'});
+await p.goto('https://silverrain.asia/booking',{waitUntil:'networkidle',timeout:60000}).catch(()=>{});await p.waitForTimeout(2500);await hideFixed(p);
+const fil=p.getByText('Silver Rain Bali',{exact:true}).first();await fil.click();await p.waitForTimeout(1200);
+const filCard=fil.locator('xpath=ancestor::*[self::button or self::label or self::a][1]');
+await hl(filCard);await go(p,p.getByText('Филиал',{exact:true}).first(),130);await p.screenshot({path:'bali-d-filial.png'});await unhl(filCard);
+const tab=p.getByText('Новогодние',{exact:true}).first();await tab.click();await p.waitForTimeout(600);
+const item=p.getByText('The Duo',{exact:true}).first();await item.click();await p.waitForTimeout(800);
+const card=item.locator('xpath=ancestor::*[self::button or self::label or self::a or self::li][1]');
+await hl(card);await go(p,tab,230);await p.screenshot({path:'bali-f-choose.png'});await unhl(card);
+await p.getByPlaceholder('Имя Фамилия').fill('Мадина Каримова');
+await p.locator('input[type=tel]').first().fill('+998 90 123-45-67');await p.getByText('Ваши контакты').first().click();
+await hl(p.getByRole('button',{name:/Записаться онлайн/}).first());
+await go(p,p.getByText('Ваши контакты').first(),120);await p.screenshot({path:'bali-g-contacts.png'});
+await b.close()})();
