@@ -1,0 +1,10 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});const p=await c.newPage();
+await p.goto('https://silverrain.asia/packages',{waitUntil:'networkidle',timeout:60000}).catch(()=>{});await p.waitForTimeout(2500);
+console.log(await p.evaluate(()=>document.body.innerText.slice(0,1800)));
+const btn=p.getByText('Выбрать пакет').first();console.log('btns',await p.getByText('Выбрать пакет').count());
+const h=await btn.evaluate(e=>{const a=e.closest('a');return a?a.href:e.outerHTML.slice(0,200)});console.log('href',h);
+await btn.click().catch(e=>console.log(e.message));await p.waitForTimeout(3000);console.log('url',p.url());
+console.log(await p.evaluate(()=>document.body.innerText.slice(0,2500)));
+await b.close()})();

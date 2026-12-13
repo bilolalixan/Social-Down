@@ -1,0 +1,18 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+const HL='outline:5px solid #E2B34A;outline-offset:4px;box-shadow:0 0 0 14px rgba(226,179,74,.25)';
+(async()=>{const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});const p=await c.newPage();
+await p.goto('https://silverrain.asia/booking',{waitUntil:'networkidle',timeout:60000}).catch(()=>{});await p.waitForTimeout(2500);
+await p.evaluate(()=>{for(const e of document.querySelectorAll('body *')){const s=getComputedStyle(e);if((s.position==='fixed'||s.position==='sticky')&&e.tagName!=='HEADER'&&!e.closest('header'))e.style.display='none'}});
+await p.getByText('Новогодние',{exact:true}).first().click();await p.waitForTimeout(500);
+await p.getByText('The Duo',{exact:true}).first().click();await p.waitForTimeout(500);
+await p.getByPlaceholder('Имя Фамилия').fill('Мадина Каримова');
+await p.locator('input[type=tel]').first().fill('+998 90 123-45-67');await p.getByText('Ваши контакты').first().click();
+await p.waitForTimeout(500);
+const btn=p.getByRole('button',{name:/Записаться онлайн/}).first();
+console.log(await btn.count());
+await btn.evaluate((e,h)=>e.setAttribute('style',(e.getAttribute('style')||'')+';'+h),HL);
+const t=p.getByText('Ваши контакты').first();
+await t.evaluate(e=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-120));await p.waitForTimeout(900);
+await p.screenshot({path:'g-contacts.png'});
+await b.close()})();
