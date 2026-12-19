@@ -56,10 +56,9 @@ S.append(bg('ayol-blur.jpg','linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,
  '''<div class="z" style="bottom:300px"><div class="kick">Подарочный сертификат</div>
 <h1>Иногда лучший подарок&nbsp;— <span>это возможность остановиться, выдохнуть и&nbsp;посвятить время себе.</span></h1></div>''')
 # 2 certificate
-S.append(bg('curtain-blur.jpg','linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 30%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.88) 100%)') + TOP +
+S.append('<div class="bg" style="inset:0;background-image:url(box.png);background-position:42% center;--b:1"></div><div class="ov" style="background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 26%,rgba(0,0,0,0) 40%,rgba(0,0,0,0) 66%,rgba(0,0,0,.75) 80%,rgba(0,0,0,.9) 100%)"></div>' + TOP +
  '''<div class="z" style="top:360px"><h2>Подарочный сертификат Silver&nbsp;Rain</h2></div>
-<div class="z" style="top:760px;left:130px;transform:rotate(-5deg)">''' + CARD + '''</div>
-<div class="z" style="bottom:260px"><div class="rule" style="margin-bottom:40px"></div><div class="p">Открывает доступ к&nbsp;пространству, где каждая деталь создана для <b>восстановления гармонии и&nbsp;комфорта.</b></div></div>''')
+<div class="z" style="bottom:240px"><div class="p">Открывает доступ к&nbsp;пространству, где каждая деталь создана для <b>восстановления гармонии и&nbsp;комфорта.</b></div></div>''')
 # 3 space
 S.append(bg('pool-blur.jpg','linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 26%,rgba(0,0,0,.25) 46%,rgba(0,0,0,.85) 70%,rgba(0,0,0,.92) 100%)') + TOP +
  '''<div class="z" style="top:360px"><h2>Пространство, созданное для&nbsp;вас</h2></div>
@@ -79,7 +78,7 @@ S.append(bg('couple-blur.jpg','linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,
 # 6 CTA
 S.append(bg('smoke-blur.jpg','linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.35) 30%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.9) 100%)') + TOP +
  '''<div class="z" style="top:360px"><h2>Как оформить сертификат</h2></div>
-<div class="z" style="top:660px;left:205px;transform:rotate(-4deg) scale(.82);transform-origin:left top">''' + CARD + '''</div>
+<div class="z" style="top:560px;height:560px;border-radius:34px;overflow:hidden;background:url(box.png) 45% 52%/112% auto;box-shadow:0 50px 100px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.15) inset"></div>''' + '''
 <div class="z" style="bottom:240px"><div class="p">Напишите нам в&nbsp;<b>личные сообщения</b>&nbsp;— поможем выбрать сумму или процедуру и&nbsp;оформим сертификат.</div>
 <div style="margin-top:50px"><span class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M21.5 3 10.5 13.5"/><path d="M21.5 3 15 21l-4.5-7.5L3 9z"/></svg>Написать в Direct</span></div>
 <div class="rule" style="margin:56px 0 34px"></div>
