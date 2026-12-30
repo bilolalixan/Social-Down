@@ -2,7 +2,7 @@
 G = '../../post-silverrain-ny/gen/'
 HEAD = """<!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
-.story{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:"Inter Display","Inter",sans-serif;-webkit-font-smoothing:antialiased;background:#2a0508}
+.story{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:"Inter Display","Inter",sans-serif;-webkit-font-smoothing:antialiased;background:#120b07}
 .bg{position:absolute;inset:0;background-size:cover;background-position:center}
 .ov{position:absolute;inset:0}
 .sn{position:absolute;inset:0}
@@ -30,13 +30,12 @@ FOOT = "</section></body></html>"
 TOP = '<div class="z top"><div>Silver Rain</div><div class="d">Est. 2011</div></div>'
 def bg(img, ov, pos='center', seed=[0]):
     seed[0]+=1
-    return ('<div class="bg" style="background:radial-gradient(70% 45% at 70% 30%,#7a1420 0%,rgba(122,20,32,0) 70%),radial-gradient(60% 40% at 15% 85%,#4a0a12 0%,rgba(74,10,18,0) 70%),linear-gradient(180deg,#3a070d 0%,#22040a 55%,#140205 100%)"></div>'
-            + SNOW[seed[0] % len(SNOW)] + '<div class="ring"></div>')
-D = 'rgba(30,3,6,'
+    return f'<div class="bg" style="background-image:url(spa{seed[0]}.jpg);background-position:{pos};{"background-size:118% auto" if seed[0]==1 else ""}"></div><div class="ov" style="background:{ov}"></div>'
+D = 'rgba(18,11,7,'
 def grad(a,b,c,d,t=0): return f'linear-gradient(180deg,{D}{a}) 0%,{D}{t}) 30%,{D}{b}) 48%,{D}{c}) 72%,{D}{d}) 100%)'
 
 S = []
-S.append(bg(G+'gift.png', grad(.55,.05,.75,.92), '55% center') + TOP +
+S.append(bg(G+'gift.png', grad(.55,.05,.75,.92), 'left top') + TOP +
  '<div class="z" style="bottom:300px"><div class="kick">Silver Rain поздравляет</div><h1>С Новым<br>годом</h1>'
  '<div class="p" style="margin-top:50px">Пусть 2027 год начнётся с&nbsp;тепла, тишины и&nbsp;заботы о&nbsp;себе.</div></div>')
 S.append(bg(G+'towels.png', grad(.6,.15,.8,.92)) + TOP +
@@ -48,7 +47,7 @@ S.append(bg(G+'bed.png', grad(.85,.2,.82,.94,.35)) + TOP +
 S.append(bg(G+'duo.png', grad(.8,.1,.8,.93,.15)) + TOP +
  '<div class="z" style="bottom:300px"><div class="yr">2027</div>'
  '<h2 style="margin-top:40px">Новый год&nbsp;— <span>новый повод замедлиться и&nbsp;выдохнуть.</span></h2></div>')
-S.append('<div class="z" style="top:760px;text-align:center"><img src="logo-white.png" style="height:330px;opacity:.95"></div>' + bg('x', 'linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 26%,rgba(0,0,0,0) 40%,rgba(0,0,0,0) 62%,rgba(0,0,0,.78) 78%,rgba(0,0,0,.92) 100%)', '42% center') + TOP +
+S.append(bg('x', 'linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.55) 22%,rgba(0,0,0,.1) 34%,rgba(0,0,0,0) 40%,rgba(0,0,0,0) 52%,rgba(0,0,0,.85) 74%,rgba(0,0,0,.92) 100%)', '42% center') + TOP +
  '<div class="z" style="top:360px"><h2>Подарите близким отдых</h2></div>'
  '<div class="z" style="bottom:260px"><div class="p">Подарочные сертификаты и&nbsp;SPA-пакеты Silver Rain в&nbsp;фирменной коробке&nbsp;— <b>подарок, который запомнится.</b></div></div>')
 S.append(bg(G+'trio.png', grad(.85,.55,.85,.95,.6)) + TOP +
