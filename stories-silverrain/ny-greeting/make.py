@@ -30,7 +30,7 @@ FOOT = "</section></body></html>"
 TOP = '<div class="z top"><div>Silver Rain</div><div class="d">Est. 2011</div></div>'
 def bg(img, ov, pos='center', seed=[0]):
     seed[0]+=1
-    return f'<div class="bg" style="background-image:url(spa{seed[0]}.jpg);background-position:{pos};{"background-size:118% auto" if seed[0]==1 else ""}"></div><div class="ov" style="background:{ov}"></div>'
+    return f'<div class="bg" style="background-image:url(spa{seed[0]}.jpg);background-position:{pos};"></div><div class="ov" style="background:{ov}"></div>'
 D = 'rgba(18,11,7,'
 def grad(a,b,c,d,t=0): return f'linear-gradient(180deg,{D}{a}) 0%,{D}{t}) 30%,{D}{b}) 48%,{D}{c}) 72%,{D}{d}) 100%)'
 
@@ -38,7 +38,7 @@ S = []
 S.append(bg(G+'gift.png', grad(.55,.05,.75,.92), 'left top') + TOP +
  '<div class="z" style="bottom:300px"><div class="kick">Silver Rain поздравляет</div><h1>С Новым<br>годом</h1>'
  '<div class="p" style="margin-top:50px">Пусть 2027 год начнётся с&nbsp;тепла, тишины и&nbsp;заботы о&nbsp;себе.</div></div>')
-S.append(bg(G+'towels.png', grad(.6,.15,.8,.92)) + TOP +
+S.append(bg(G+'towels.png', grad(.9,.15,.8,.92,.4)) + TOP +
  '<div class="z" style="top:360px"><h2>Спасибо, что были с&nbsp;нами в&nbsp;2026&nbsp;году</h2></div>'
  '<div class="z" style="bottom:280px"><div class="p">За каждый визит, доверие и&nbsp;тёплые слова. Для нас большая радость&nbsp;— видеть, как вы <b>уходите отдохнувшими и&nbsp;счастливыми.</b></div></div>')
 S.append(bg(G+'bed.png', grad(.85,.2,.82,.94,.35)) + TOP +
